@@ -20,7 +20,8 @@ Hosted on GitHub Pages (branch `main` / root). Both pages can also be opened dir
 
 **Morse Code Audio Converter page (`morse-code-audio-converter.html`)**
 - Upload a Morse code audio file (WAV, MP3, OGG, M4A, FLAC, AAC, WebM — up to 25 MB / 5 minutes) and convert the beeps into plain text.
-- Automatic tone/gap detection, dot-length estimation, estimated WPM, waveform preview with detected tones highlighted in amber, copy and TXT download.
+- The audio plays automatically and the decoded plain text and Morse code are revealed in typing style, synced with each beep (pause, replay or seek to reveal the text at any point).
+- Automatic tone/gap detection, dot-length estimation, estimated WPM, waveform preview with detected tones highlighted in amber plus a playback progress marker, copy and TXT download.
 - Includes a "Try sample audio (SOS)" button, tips, how-it-works cards, 8 FAQs and full schema (WebApplication, HowTo, BreadcrumbList, FAQPage).
 
 ## Files

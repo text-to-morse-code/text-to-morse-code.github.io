@@ -41,7 +41,7 @@ Companion document: `COMPETITOR-SEO-ANALYSIS.md` (audit of the current top 3 pag
 - [x] Accessible names for every control, labelled inputs/sliders, `aria-pressed` mode toggle, focus-visible styles, reduced-motion support, flash-light photosensitivity warning.
 - [x] Lab Lighthouse (local gzip server, 24 Dec 2026, latest build):
   - Home page: Mobile **71 / 100 / 100 / 100**, Desktop **90 / 100 / 100 / 100**
-  - Morse Code Audio Converter page: Mobile **74 / 100 / 100 / 100**, Desktop **100 / 100 / 100 / 100**
+  - Morse Code Audio Converter page: Mobile **79 / 100 / 100 / 100**, Desktop **99 / 100 / 100 / 100**
   - (Performance / Accessibility / Best Practices / SEO; lab scores fluctuate between runs, mobile uses simulated slow 4G + 4× CPU.)
 - [x] No ads, no sign-up, no uploads. Message, audio and WAV files stay in the browser.
 
@@ -54,7 +54,7 @@ Companion document: `COMPETITOR-SEO-ANALYSIS.md` (audit of the current top 3 pag
 - [x] `robots.txt` (allows crawling).
 - [x] `sitemap.xml` template (one URL).
 - [x] `llms.txt` — short AI-assistant description, key facts, page sections and history summary for AI crawlers/answer engines.
-- [x] Automated tests on this machine: **84 home functional + 89 feature + 41 audio-generator + 44 home SEO/visual + 34 audio-converter page + 17 audio-converter SEO/visual checks — all passing.**
+- [x] Automated tests on this machine: **84 home functional + 89 feature + 41 audio-generator + 44 home SEO/visual + 40 audio-converter page + 17 audio-converter SEO/visual checks — all passing.**
 
 ### Morse Code Audio Converter page (`morse-code-audio-converter.html`)
 
@@ -63,11 +63,13 @@ Companion document: `COMPETITOR-SEO-ANALYSIS.md` (audit of the current top 3 pag
 - [x] Meta description (156 chars): `Upload a Morse code audio file and convert it to plain text instantly. Free Morse code audio decoder for WAV, MP3, OGG and M4A — files stay in your browser.`
 - [x] One bold H1 (Manrope 800, centered): **Morse Code Audio Converter**.
 - [x] H2s: "Convert Morse code audio to text in four steps.", "From beeps to letters, decoded.", "Get a cleaner decode.", "Morse code audio converter FAQ."
-- [x] Tool: upload/drop an audio file (WAV, MP3, OGG, M4A, FLAC, AAC, WebM; max 25 MB / 5 min), automatic tone detection, dot/dash + gap clustering (supports standard and Farnsworth timing), plain-text output, detected Morse code, estimated WPM, dot length, waveform preview with amber detected tones, native audio player, sample audio (SOS), copy, TXT download.
+- [x] Tool: upload/drop an audio file (WAV, MP3, OGG, M4A, FLAC, AAC, WebM; max 25 MB / 5 min), automatic tone detection, dot/dash + gap clustering (supports standard and Farnsworth timing), plain-text output, detected Morse code, estimated WPM, dot length, waveform preview with amber detected tones and a playback progress marker, native audio player, sample audio (SOS), copy, TXT download.
+- [x] Autoplay + typing reveal: after upload the audio plays automatically and the decoded text and Morse code are typed out in sync with each beep (per-symbol and per-character timestamps). Pause, replay and seeking with the native player update the reveal; when playback ends the full result is shown. Caret blinks while typing (static under `prefers-reduced-motion`), and if the browser blocks autoplay the full result is shown with a "press play to start" status.
 - [x] Content: 4 how-to steps, 3 how-it-works cards, 6 decoding tips, 8-question FAQ, links back to the home translator, audio generator, chart, history and guide.
 - [x] Schema: `WebApplication` (Morse Code Audio Converter), `HowTo` (How to convert Morse code audio to text), `BreadcrumbList` (home → audio converter), `FAQPage` (8 Q&As; visible text matches schema).
 - [x] Self-contained page with embedded fonts, canonical, OG/Twitter tags, zero third-party requests; added to `sitemap.xml`.
 - [x] Tested with generated WAV files: standard 18 WPM, slow 8 WPM, fast 35 WPM, Farnsworth spacing, noise, numbers, punctuation, "EEE"/"TTT"/"E T", drag & drop, non-audio file rejection and silent-file errors.
+- [x] Tested autoplay + typing sync: upload starts playback automatically, text/Morse are partially revealed mid-playback, pause freezes the reveal, seek jumps to that point, replay restarts from the beginning, and playback end shows the full decoded result.
 
 ### Keyword map (topical, systematic placement on the home page)
 

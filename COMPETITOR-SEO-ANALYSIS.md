@@ -30,7 +30,7 @@ Data was collected from the live pages (24 Dec 2026) using a headless Chrome aud
 | Custom signal characters | Yes (short/long symbols + `?input=&dot=&dash=` URL) | No | No | **Yes (More options + `?dot=&dash=` and `?input=`/`?text=` URL support)** |
 | Page weight / requests | ~286 KB transfer, 53 resources, 5,056 DOM nodes, 435 KB HTML, 222 images (220 missing alt) | ~89 KB HTML + ad/network scripts (pub.network etc.), 800 nodes, 92 links | ~523 KB transfer, 94 resources, 1,436 DOM nodes, 486 links | **Home: ~147 KB gzipped / ~379 KB raw; Audio Converter page: ~116 KB gzipped / ~208 KB raw. Both: 1 document request each, embedded fonts, 0 third-party requests** |
 | Third-party requests / privacy | Analytics + ads/upsell | Ads + external scripts/shop/donations | Ads + large cross-site app navigation | **None. No analytics, no external fonts, no trackers; works offline from a saved file** |
-| Lab Lighthouse (local, 24 Dec 2026, latest build) | Not run | Not run | Not run | **Home: Mobile 71 / Desktop 90. Audio Converter page: Mobile 74 / Desktop 100** — all four runs score 100 in Accessibility, Best Practices and SEO |
+| Lab Lighthouse (local, 24 Dec 2026, latest build) | Not run | Not run | Not run | **Home: Mobile 71 / Desktop 90. Audio Converter page: Mobile 79 / Desktop 99** — all four runs score 100 in Accessibility, Best Practices and SEO |
 
 ---
 
