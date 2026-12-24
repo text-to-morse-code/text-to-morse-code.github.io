@@ -16,21 +16,21 @@ Data was collected from the live pages (24 Dec 2026) using a headless Chrome aud
 
 | Factor | onlinetexttools | morsecode.world | coddy.tech | **Our page** |
 |---|---|---|---|---|
-| Title (length) | Convert Text to Morse Code – Online Text Tools (46) | Morse Code Translator \| Morse Code World (40) | Morse Code Translator - Text to Morse, Audio, Decoder & Chart (61) | **Text to Morse Code Translator — Audio Converter & Decoder (57)** |
-| Meta description | 155 chars | 313 chars (truncated in search) | 210 chars (truncated in search) | **138 chars, keyword-first** |
+| Title (length) | Convert Text to Morse Code – Online Text Tools (46) | Morse Code Translator \| Morse Code World (40) | Morse Code Translator - Text to Morse, Audio, Decoder & Chart (61) | **Text to Morse Code Translator — Audio Generator & Decoder (57)** |
+| Meta description | 155 chars | 313 chars (truncated in search) | 210 chars (truncated in search) | **143 chars, keyword-first** |
 | H1 | 2 H1s, duplicated: "Text to Morse Code Converter Premium Tool" / "Text to Morse Code Converter" | "Morse Code Translator" (no exact keyword) | "Morse Code Translator" (no exact keyword) | **1 bold H1: "Text to Morse Code Translator"** |
 | Exact phrase "text to morse code" | In H1/title variation ("Convert Text to Morse Code") | Not in title/H1; only H2 "Text to Morse" | Not in title/H1/visible body; only schema `keywords` | **Title, H1, H2, guide, FAQ, schema** |
-| Visible words on page | ~4,760, but most is a 200+ tool directory; relevant copy is very thin | ~950 | ~611 | **~4,400 words of content** (guide, history, 28 FAQs, chart, audio tool) |
-| FAQs on the ranking page | 0 | 0 (separate FAQ page only) | 8 | **28 detailed FAQs** |
-| Structured data | None | None | WebApplication, BreadcrumbList, FAQPage, HowTo | **2 WebApplication + 2 HowTo + FAQPage (5 schema nodes)** |
+| Visible words on page | ~4,760, but most is a 200+ tool directory; relevant copy is very thin | ~950 | ~611 | **~4,650 words on home** (guide, history, 30 FAQs, chart, audio generator) **+ separate audio-converter page** |
+| FAQs on the ranking page | 0 | 0 (separate FAQ page only) | 8 | **30 detailed FAQs on home + 8 on the audio-converter page** |
+| Structured data | None | None | WebApplication, BreadcrumbList, FAQPage, HowTo | **Home: 2 WebApplication + 2 HowTo + FAQPage. Audio page: WebApplication + HowTo + BreadcrumbList + FAQPage** |
 | Morse chart | None | Only on a separate reference page | 27-row table | **54 interactive tiles + plain 27-row table (all 54 codes crawlable)** |
 | Copy | Copy, download, Save as, Pastebin export | Copy, save audio, share puzzle/social | Copy, WAV, share, embed | **Copy, TXT, WAV, share link + URL API** |
-| Audio | No | Yes + light + vibrate + telegraph/radio style + Farnsworth + volume + multi-alphabet | Yes + flash + microphone decoder + multi-alphabet | **Dedicated Morse Code Audio Converter (Morse or plain-text input, waveform preview, Play/Stop, speed 5–40 WPM, tone 350–900 Hz, volume, WAV) + main tool with flash light, Farnsworth, WAV** |
+| Audio | No | Yes + light + vibrate + telegraph/radio style + Farnsworth + volume + multi-alphabet | Yes + flash + microphone decoder + multi-alphabet | **Home: Morse Code Audio Generator (Morse/plain text → waveform + WAV, speed 5–40 WPM, tone 350–900 Hz, volume, Farnsworth, flash light). Separate page: Morse Code Audio Converter — upload a Morse audio file → decoded plain text, waveform preview, WPM/dot stats, TXT download** |
 | Reverse Morse → text | Not on the page (separate tool) | Yes | Yes | **Yes (mode toggle, round-trips current result)** |
 | Custom signal characters | Yes (short/long symbols + `?input=&dot=&dash=` URL) | No | No | **Yes (More options + `?dot=&dash=` and `?input=`/`?text=` URL support)** |
-| Page weight / requests | ~286 KB transfer, 53 resources, 5,056 DOM nodes, 435 KB HTML, 222 images (220 missing alt) | ~89 KB HTML + ad/network scripts (pub.network etc.), 800 nodes, 92 links | ~523 KB transfer, 94 resources, 1,436 DOM nodes, 486 links | **~146 KB gzipped / ~373 KB raw document (incl. 5 embedded fonts), 1 document request, 0 third-party requests, 1,790 DOM nodes** |
+| Page weight / requests | ~286 KB transfer, 53 resources, 5,056 DOM nodes, 435 KB HTML, 222 images (220 missing alt) | ~89 KB HTML + ad/network scripts (pub.network etc.), 800 nodes, 92 links | ~523 KB transfer, 94 resources, 1,436 DOM nodes, 486 links | **Home: ~147 KB gzipped / ~379 KB raw; Audio Converter page: ~116 KB gzipped / ~208 KB raw. Both: 1 document request each, embedded fonts, 0 third-party requests** |
 | Third-party requests / privacy | Analytics + ads/upsell | Ads + external scripts/shop/donations | Ads + large cross-site app navigation | **None. No analytics, no external fonts, no trackers; works offline from a saved file** |
-| Lab Lighthouse (local, 24 Dec 2026, final build) | Not run | Not run | Not run | **Mobile 80 / 100 / 100 / 100; Desktop 98 / 100 / 100 / 100** (Performance / Accessibility / Best Practices / SEO) |
+| Lab Lighthouse (local, 24 Dec 2026, latest build) | Not run | Not run | Not run | **Home: Mobile 71 / Desktop 90. Audio Converter page: Mobile 74 / Desktop 100** — all four runs score 100 in Accessibility, Best Practices and SEO |
 
 ---
 
@@ -97,7 +97,8 @@ Data was collected from the live pages (24 Dec 2026) using a headless Chrome aud
 | How to convert step by step | HowTo schema + guide H3 #2 (4 numbered steps) + "How it works" section |
 | Morse → Text decode | Mode toggle, FAQ #2, guide H3 #1/#2 |
 | Timing rules (1/3/1/3/7 units), WPM, PARIS, 1.2 ÷ WPM, 20 WPM = 60/180 ms, 18 WPM ≈ 67 ms, Farnsworth, Wordsworth | Guide H3 #3 + FAQ #9/#10 |
-| Audio, tone, volume, speed 5–40 WPM | Main control bar + More options, dedicated **Morse Code Audio Converter** section (`#audio`) with waveform preview and WAV download, guide H3, FAQ #8/#9/#21/#22/#28 |
+| Audio, tone, volume, speed 5–40 WPM | Main control bar + More options, **Morse Code Audio Generator** section (`#audio`) with waveform preview and WAV download, guide H3, FAQ #8/#9/#21/#22/#28 |
+| Upload Morse code audio → plain text | Separate **`morse-code-audio-converter.html`** page (H1 "Morse Code Audio Converter", upload/drop, waveform with detected tones, decoded text, WPM/dot stats, TXT download, 8 FAQs) linked from home nav, banner and footer |
 | Keyword cluster: SOS variants ("sos en code morse", "what's morse code for sos", "s.o.s. morse code") | Guide H3 "SOS in Morse code…", FAQ "What's Morse code for SOS?" |
 | Keyword cluster: chart, decoder, numbers, ABCs, translate Morse, Morse tools | Codebook H2, tool H2, guide H3s #3/#5/#6/#12, code strips for numbers and ABCs, FAQ #2/#23–#27 |
 | Light / flash mode (and vibration context) | Flash light button + overlay, FAQ #11; vibration noted as an optional extra in the prosign/audio context and not falsely claimed |
@@ -134,11 +135,11 @@ These are feature/path-authority gaps, not on-page SEO gaps. They are listed hon
 
 **Stronger on-page**
 - Exact keyword in title, H1, H2, guide, FAQ and structured data.
-- 28 FAQs vs 8 / 0 / 0.
-- Five schema nodes (2 WebApplication, 2 HowTo, FAQPage) vs Coddy's 4 types / 0 / 0; BreadcrumbList can be added once the final domain URL exists.
-- More unique content (~4,400 words incl. guide, history, 28 FAQs, chart and audio tool) than Coddy (~611) or morsecode.world (~950); onlinetexttools has more words only because of its giant tool directory.
-- Dedicated **Morse Code Audio Converter** with waveform preview, plus history timeline (1832–today) and AI-friendly summary (`llms.txt` + quick summary) that none of the three pages provide.
-- Full keyword-cluster coverage: text to morse code, morse code decoder, morse code chart, morse code numbers, morse code abcs, translate morse code, morse code tools, SOS variants and morse code audio converter.
+- 30 FAQs on home vs 8 / 0 / 0, plus 8 FAQs on the separate audio-converter page.
+- Home schema: 2 WebApplication + 2 HowTo + FAQPage; audio-converter page: WebApplication + HowTo + BreadcrumbList + FAQPage.
+- More unique content (~4,650 words on home incl. guide, history, 30 FAQs, chart and audio generator, plus a dedicated audio-converter page) than Coddy (~611) or morsecode.world (~950); onlinetexttools has more words only because of its giant tool directory.
+- Dedicated **Morse Code Audio Converter page** (audio file upload → plain text with waveform preview) *and* a home **Morse Code Audio Generator** (text → beeps + WAV), plus history timeline (1832–today) and AI-friendly summary (`llms.txt` + quick summary) that none of the three pages provide.
+- Full keyword-cluster coverage: text to morse code, morse code decoder, morse code chart, morse code numbers, morse code abcs, translate morse code, morse code tools, SOS variants, morse code audio converter and convert Morse code audio to text.
 - Custom symbols + reverse mode + audio + flash + WAV + share in one page.
 - Single self-contained HTML file with embedded fonts, no third-party requests, no ads, no analytics.
 - No duplicate H1s, no missing-alt images, no upsell walls.

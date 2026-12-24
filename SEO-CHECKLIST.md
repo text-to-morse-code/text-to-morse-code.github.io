@@ -1,7 +1,7 @@
 # SEO Checklist & Launch Plan — "text to morse code"
 
-Target keyword: **text to morse code**
-Secondary tool keyword: **morse code audio converter**
+Target keyword (home page): **text to morse code**
+Secondary tool keyword (separate page): **morse code audio converter** → `morse-code-audio-converter.html`
 Keyword cluster (from the 24 Dec 2026 keyword list): sos en code morse, what's morse code for sos, morse code chart, morse code decoder, morse code numbers, translate morse code, morse code abcs, morse code tools, s.o.s. morse code, text to morse code.
 Other supporting terms: text to morse code translator, convert text to morse code, text to morse code converter, English to Morse code, Morse code generator, Morse code with sound, Morse code alphabet, text to Morse code decoder.
 
@@ -10,35 +10,39 @@ Companion document: `COMPETITOR-SEO-ANALYSIS.md` (audit of the current top 3 pag
 ## 1. Done on-page
 
 **Keyword & metadata**
-- [x] Title (57 chars): `Text to Morse Code Translator — Audio Converter & Decoder` — primary keyword first, audio-converter keyword included.
-- [x] Meta description (138 chars): `Convert text to Morse code or use the Morse code audio converter. Decode Morse, copy, download WAV or TXT, and hear or flash your message.`
+- [x] Title (57 chars): `Text to Morse Code Translator — Audio Generator & Decoder` — primary keyword first.
+- [x] Meta description (143 chars): `Convert text to Morse code, generate Morse audio, or upload audio with the Morse code audio converter. Decode Morse, copy, download WAV or TXT.`
 - [x] Single bold H1 (Manrope 800, centered) with the exact keyword: **Text to Morse Code Translator** — the old eyebrow, lead paragraph, check-list and right-side poster illustration were removed from the hero.
-- [x] Short AI-friendly description under the H1 (`#hero-description`): "Free text to Morse code translator, Morse code decoder and audio converter. Type a message to hear it, flash it, and download WAV or TXT — instantly in your browser."
-- [x] Keyword-rich H2s: **Text to Morse code & Morse code decoder.**, **Morse Code Audio Converter.**, **Morse code chart, decoded.**, **How Morse code was invented.**, **Text to Morse Code, explained.**
+- [x] Short AI-friendly description under the H1 (`#hero-description`): "Free text to Morse code translator, Morse code decoder and audio generator. Type a message to hear it, flash it, and download WAV or TXT — instantly in your browser."
+- [x] Keyword-rich H2s: **Text to Morse code & Morse code decoder.**, **Morse Code Audio Generator.**, **Morse code chart, decoded.**, **How Morse code was invented.**, **Text to Morse Code, explained.**
+- [x] Home links to the separate audio-converter page in the top nav, an audio cross-link banner ("Convert audio to text") and the footer; the home audio tool is clearly named **Morse Code Audio Generator** to avoid keyword cannibalisation.
 - [x] All 12 target keywords used naturally in headings, guide copy, FAQ questions/answers, table captions and schema — no stuffing (see keyword map below).
 - [x] `meta robots: index, follow, max-image-preview:large, max-snippet:-1`.
 - [x] Open Graph + Twitter card tags + `og:image` (`og-image.png`, 1200×630).
 
 **Content (original, written for this page)**
-- [x] **Morse Code Audio Converter section (`#audio`)**: dedicated tool that converts Morse code (or plain text) into beep audio, with a live waveform preview, Play/Stop, speed 5–40 WPM, tone 350–900 Hz, volume, and WAV download. Includes its own H2, description paragraph and 2 FAQs.
+- [x] **Morse Code Audio Generator section (`#audio`)**: dedicated tool that converts Morse code (or plain text) into beep audio, with a live waveform preview, Play/Stop, speed 5–40 WPM, tone 350–900 Hz, volume, and WAV download. Includes its own H2, description paragraph and 2 FAQs.
 - [x] **History section (`#history`)**: "How Morse code was invented." — a short-answer intro (Samuel F. B. Morse, Alfred Vail, Joseph Henry, 1832 idea, 1837 patent caveat, 24 May 1844 "What hath God wrought", 1865 Paris standard) plus an 8-entry timeline (1832, 1837, 1838, 1844, 1865, 1901–1908, 1912, Today) and a quick-facts list.
 - [x] **Quick summary box** at the top of the guide (AI Overviews / featured-snippet friendly): defines text to Morse code, gives the SOS example and lists the tool's main abilities.
-- [x] **13-section guide (~1,694 words incl. quick summary)** + **28-question FAQ (~1,552 words)**: definition, how-to, Morse code decoder, timing/WPM/PARIS/Farnsworth/Wordsworth, Morse code numbers strip (0–9), Morse code ABCs strip (A–Z), 8 examples, full chart table, common mistakes, SOS in Morse code + prosigns/ham shorthand, International vs American Morse and non-Latin extensions, Morse code tools list, privacy/accessibility/offline.
-- [x] 28-question FAQ with concise answers (covers conversion, decoding, free use, SOS variants, case sensitivity, word gaps, supported characters, audio, WPM math, Farnsworth, flash mode, TXT/WAV downloads, share links + URL parameters, custom symbols, non-English alphabets, International vs American Morse, modern usage, privacy/offline, who/when Morse code was invented, Morse code to audio, WAV download, Morse code chart, Morse code numbers, Morse code ABCs, translate Morse code, Morse code tools, what Morse code sounds like).
+- [x] **13-section guide (~1,734 words incl. quick summary)** + **30-question FAQ (~1,712 words)**: definition, how-to, Morse code decoder, timing/WPM/PARIS/Farnsworth/Wordsworth, Morse code numbers strip (0–9), Morse code ABCs strip (A–Z), 8 examples, full chart table, common mistakes, SOS in Morse code + prosigns/ham shorthand, International vs American Morse and non-Latin extensions, Morse code tools list, privacy/accessibility/offline.
+- [x] 30-question FAQ with concise answers (covers conversion, decoding, free use, SOS variants, case sensitivity, word gaps, supported characters, audio, WPM math, Farnsworth, flash mode, TXT/WAV downloads, share links + URL parameters, custom symbols, non-English alphabets, International vs American Morse, modern usage, privacy/offline, who/when Morse code was invented, Morse code to audio, WAV download, Morse code chart, Morse code numbers, Morse code ABCs, translate Morse code, Morse code tools, what Morse code sounds like, **how to convert Morse code audio to text**, and **audio converter vs audio generator**).
 - [x] 8 popular Morse code examples with exact outputs.
 - [x] 54-character interactive codebook (26 letters, 10 digits, 18 punctuation) plus a crawlable 27-row plain table containing all 54 character/code pairs.
 - [x] "Last reviewed and updated: December 24, 2026" visible + `dateModified` in schema.
 - [x] Internal links with descriptive anchors to the translator, audio converter, codebook, history and guide.
 
 **Structured data (JSON-LD)**
-- [x] `WebApplication` × 2 — "Text to Morse Code Translator" and "Morse Code Audio Converter", each with free offer, feature list, accessibility, language and dateModified (no fake ratings/reviews).
-- [x] `HowTo` × 2 — "How to convert text to Morse code" and "How to convert Morse code to audio", 4 steps each matching the visible instructions.
-- [x] `FAQPage` — 28 questions; visible Q&A verified to match schema text exactly.
+- [x] `WebApplication` × 2 — "Text to Morse Code Translator" and "Morse Code Audio Generator", each with free offer, feature list, accessibility, language and dateModified (no fake ratings/reviews).
+- [x] `HowTo` × 2 — "How to convert text to Morse code" and "How to generate Morse code audio", 4 steps each matching the visible instructions.
+- [x] `FAQPage` — 30 questions; visible Q&A verified to match schema text exactly.
 
 **UX, accessibility & trust**
 - [x] Mobile-first responsive layout tested from 320px to 1440px with no horizontal overflow.
 - [x] Accessible names for every control, labelled inputs/sliders, `aria-pressed` mode toggle, focus-visible styles, reduced-motion support, flash-light photosensitivity warning.
-- [x] Lab Lighthouse (local gzip server, 24 Dec 2026, final build): Mobile **80 / 100 / 100 / 100**, Desktop **98 / 100 / 100 / 100** (Performance / Accessibility / Best Practices / SEO). Desktop: FCP/LCP 0.6 s, TBT 100 ms, CLS 0, SI 1.0 s. Mobile: FCP/LCP 2.2 s, TBT 660 ms, CLS 0, SI 2.3 s (simulated slow 4G + 4× CPU).
+- [x] Lab Lighthouse (local gzip server, 24 Dec 2026, latest build):
+  - Home page: Mobile **71 / 100 / 100 / 100**, Desktop **90 / 100 / 100 / 100**
+  - Morse Code Audio Converter page: Mobile **74 / 100 / 100 / 100**, Desktop **100 / 100 / 100 / 100**
+  - (Performance / Accessibility / Best Practices / SEO; lab scores fluctuate between runs, mobile uses simulated slow 4G + 4× CPU.)
 - [x] No ads, no sign-up, no uploads. Message, audio and WAV files stay in the browser.
 
 **Performance & technical**
@@ -50,14 +54,27 @@ Companion document: `COMPETITOR-SEO-ANALYSIS.md` (audit of the current top 3 pag
 - [x] `robots.txt` (allows crawling).
 - [x] `sitemap.xml` template (one URL).
 - [x] `llms.txt` — short AI-assistant description, key facts, page sections and history summary for AI crawlers/answer engines.
-- [x] Automated tests on this machine: **84 functional checks, 89 feature checks, 41 audio-converter checks, 43 SEO/visual checks — all passing.**
+- [x] Automated tests on this machine: **84 home functional + 89 feature + 41 audio-generator + 44 home SEO/visual + 34 audio-converter page + 17 audio-converter SEO/visual checks — all passing.**
+
+### Morse Code Audio Converter page (`morse-code-audio-converter.html`)
+
+- [x] Live URL: `https://text-to-morse-code.github.io/morse-code-audio-converter.html`
+- [x] Title (57 chars): `Morse Code Audio Converter — Upload Audio, Get Plain Text`
+- [x] Meta description (156 chars): `Upload a Morse code audio file and convert it to plain text instantly. Free Morse code audio decoder for WAV, MP3, OGG and M4A — files stay in your browser.`
+- [x] One bold H1 (Manrope 800, centered): **Morse Code Audio Converter**.
+- [x] H2s: "Convert Morse code audio to text in four steps.", "From beeps to letters, decoded.", "Get a cleaner decode.", "Morse code audio converter FAQ."
+- [x] Tool: upload/drop an audio file (WAV, MP3, OGG, M4A, FLAC, AAC, WebM; max 25 MB / 5 min), automatic tone detection, dot/dash + gap clustering (supports standard and Farnsworth timing), plain-text output, detected Morse code, estimated WPM, dot length, waveform preview with amber detected tones, native audio player, sample audio (SOS), copy, TXT download.
+- [x] Content: 4 how-to steps, 3 how-it-works cards, 6 decoding tips, 8-question FAQ, links back to the home translator, audio generator, chart, history and guide.
+- [x] Schema: `WebApplication` (Morse Code Audio Converter), `HowTo` (How to convert Morse code audio to text), `BreadcrumbList` (home → audio converter), `FAQPage` (8 Q&As; visible text matches schema).
+- [x] Self-contained page with embedded fonts, canonical, OG/Twitter tags, zero third-party requests; added to `sitemap.xml`.
+- [x] Tested with generated WAV files: standard 18 WPM, slow 8 WPM, fast 35 WPM, Farnsworth spacing, noise, numbers, punctuation, "EEE"/"TTT"/"E T", drag & drop, non-audio file rejection and silent-file errors.
 
 ### Keyword map (topical, systematic placement on the home page)
 
 | Keyword (from keyword list) | Volume / KD | Where it is used on the page |
 |---|---|---|
 | **text to morse code** | 2,900 / 21 | Title, H1, tool H2, guide H2, quick summary, FAQ, schema |
-| **morse code audio converter** | requested tool | Audio section H2, audio description, title, meta description, FAQ #21/#22, `WebApplication` + `HowTo` schema |
+| **morse code audio converter** | requested tool | **Separate page** H1 "Morse Code Audio Converter", title, meta, FAQ; home nav, audio cross-link banner, footer, FAQ #21/#29/#30, home meta description |
 | **sos en code morse** | 14,800 / 28 | Guide H3 "SOS in Morse code…" (French note), FAQ "What's Morse code for SOS?" |
 | **what's morse code for sos** | 14,800 / 28 | FAQ question, guide SOS section |
 | **morse code chart** | 9,900 / 17 | Codebook H2 "Morse code chart, decoded.", guide H3, table caption, FAQ #23 |
