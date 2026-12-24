@@ -18,6 +18,25 @@ forceTracking: false,
 
 Optional event tracking is available through `window.morseTrack(name, params)` in `site-tracking.js` if you want to add custom conversion events later.
 
+## 1b. Google Tag Manager (configured)
+
+GTM container **`GTM-55L2NL8Z`** is configured in `site-config.js` (`gtmContainerId`) and loaded by `site-tracking.js` on the production domain only:
+
+- `site-tracking.js` pushes `{ 'gtm.start': Date.now(), event: 'gtm.js' }` to `dataLayer` and injects `https://www.googletagmanager.com/gtm.js?id=GTM-55L2NL8Z`.
+- Every page also has the standard GTM `<noscript>` iframe (`ns.html?id=GTM-55L2NL8Z`) right after `<body>`.
+- **Avoid double pageviews:** this site loads GA4 directly with `G-6T2DVHLLBP`. If you also add a Google Analytics 4 tag for the same measurement ID inside the GTM container, each page view can be counted twice. Use GTM for other tags (or remove the direct GA4 ID from `site-config.js` if you prefer to load GA4 only through GTM).
+- Local previews skip GTM along with GA4/AdSense unless `forceTracking: true`.
+
+## 1c. Google Search Console verification
+
+The verification meta tag is already in the `<head>` of all six pages:
+
+```html
+<meta name="google-site-verification" content="SHiXDtI53SYYm8fTX3sc0krsWfOMtBkuvkVCVTslmsc">
+```
+
+In Google Search Console add a **URL-prefix** property for `https://text-to-morse-code.github.io/` (the HTML tag method is already satisfied after deploy), then submit `https://text-to-morse-code.github.io/sitemap.xml`.
+
 ## 2. Google AdSense (ads)
 
 1. Apply at [Google AdSense](https://adsense.google.com/) using `https://text-to-morse-code.github.io/`.
@@ -65,7 +84,7 @@ adsenseAutoAds: true, // Auto ads: AdSense places ads automatically
    It will be served at `https://text-to-morse-code.github.io/ads.txt`. Verify it in AdSense → **Sites → ads.txt** after deploying.
 
 7. **Consent (EEA, UK and Switzerland):** Google requires a certified Consent Management Platform (CMP) for ads in these regions. Enable a Google-certified CMP (for example, the consent message under AdSense → **Privacy & messaging**) before serving personalised ads there. The Privacy Policy already explains analytics/ad cookies, Google Ads Settings opt-out and consent withdrawal.
-8. Verify with Chrome DevTools → Network: `gtag/js?id=G-...` (analytics) and `adsbygoogle.js?client=ca-pub-...` (ads) should load only after the IDs are filled in. Ad blockers may hide the slots, which is expected and does not break the tools.
+8. Verify with Chrome DevTools → Network: `gtm.js?id=GTM-55L2NL8Z` and `gtag/js?id=G-6T2DVHLLBP` load on production; `adsbygoogle.js?client=ca-pub-...` loads only after the AdSense ID is filled in. Ad blockers may hide ad slots, which is expected and does not break the tools.
 
 ## 3. IndexNow (instant indexing for Bing, Yandex, Seznam, Naver…)
 

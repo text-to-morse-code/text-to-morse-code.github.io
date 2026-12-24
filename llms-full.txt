@@ -9,7 +9,7 @@ Companion file: https://text-to-morse-code.github.io/llms.txt
 
 Morse. is a free, browser-based text to Morse code translator, Morse code decoder, Morse code audio generator and Morse code audio converter. It converts text into International Morse Code (ITU) and decodes Morse back into text, plays or flashes the signal, generates beep audio and WAV files, and offers a separate page that uploads a Morse code audio recording and converts it into plain text.
 
-The core tools run locally in the browser: messages, Morse code and audio files are not uploaded to the site owner. Google Analytics 4 (measurement ID G-6T2DVHLLBP) measures aggregate traffic; optional Google AdSense advertising, when enabled in site-config.js, loads third-party scripts and cookies as described in the Privacy Policy.
+The core tools run locally in the browser: messages, Morse code and audio files are not uploaded to the site owner. Google Tag Manager (GTM-55L2NL8Z) and Google Analytics 4 (measurement ID G-6T2DVHLLBP) measure aggregate traffic; optional Google AdSense advertising, when enabled in site-config.js, loads third-party scripts and cookies as described in the Privacy Policy.
 
 ## Alternate names
 
@@ -259,7 +259,7 @@ The Morse code audio converter turns an uploaded Morse code audio recording into
 
 ## Privacy, terms and disclaimer summary
 
-- Privacy: messages, Morse code and audio are processed locally in the browser and are not uploaded to the site owner. No account is required. Hosting is on GitHub Pages, which may keep standard server logs. Google Analytics 4 (G-6T2DVHLLBP) measures aggregate traffic; Google AdSense advertising may be enabled when configured, using cookies and third-party scripts. Visitors can manage cookies in their browser and opt out of personalised ads via Google Ads Settings. See https://text-to-morse-code.github.io/privacy-policy/.
+- Privacy: messages, Morse code and audio are processed locally in the browser and are not uploaded to the site owner. No account is required. Hosting is on GitHub Pages, which may keep standard server logs. Google Tag Manager (GTM-55L2NL8Z) and Google Analytics 4 (G-6T2DVHLLBP) measure aggregate traffic; Google AdSense advertising may be enabled when configured, using cookies and third-party scripts. Visitors can manage cookies in their browser and opt out of personalised ads via Google Ads Settings. See https://text-to-morse-code.github.io/privacy-policy/.
 - Terms: free tools provided "as is"; acceptable use; no professional or emergency advice; intellectual property; third-party links; disclaimers and limitation of liability; governed by the laws of Pakistan. See https://text-to-morse-code.github.io/terms-and-conditions/.
 - Disclaimer: Morse translations and decoded audio are automatic estimates and may contain errors; tools are for general information and education only and must not be used for emergency, maritime, aviation or safety-critical communication. External links (including Monkey Typing at https://monkeytyping.net, a free typing speed test) are resources, not endorsements. See https://text-to-morse-code.github.io/disclaimer/.
 - Contact: usman030574@gmail.com

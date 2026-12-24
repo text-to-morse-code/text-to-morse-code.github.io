@@ -37,8 +37,9 @@ Hosted on GitHub Pages (branch `main` / root).
 
 ## Analytics, ads and IndexNow
 
-- **`site-config.js`** — single place for IDs: `ga4MeasurementId` (currently **`G-6T2DVHLLBP`**), `adsensePublisherId` (empty until AdSense approval), `adsenseAutoAds`, optional manual `adsenseSlots`, and `forceTracking` (false by default; localhost / `127.0.0.1` / `file://` never send hits).
-- **`site-tracking.js`** — loads GA4 only when a valid `G-…` ID is present, loads AdSense only when a valid `ca-pub-…` ID is present, mounts manual ad units only for configured slots, exposes `window.morseTrack()`, and never breaks the tools if scripts are blocked.
+- **`site-config.js`** — single place for IDs: `ga4MeasurementId` (**`G-6T2DVHLLBP`**), `gtmContainerId` (**`GTM-55L2NL8Z`**), `adsensePublisherId` (empty until AdSense approval), `adsenseAutoAds`, optional manual `adsenseSlots`, and `forceTracking` (false by default; localhost / `127.0.0.1` / `file://` never send hits).
+- **`site-tracking.js`** — loads Google Tag Manager (`gtm.js?id=GTM-55L2NL8Z` + `gtm.start` dataLayer event) and GA4 (`gtag.js?id=G-6T2DVHLLBP` + config) only when valid IDs are present, loads AdSense only when a valid `ca-pub-…` ID is present, mounts manual ad units only for configured slots, exposes `window.morseTrack()`, and never breaks the tools if scripts are blocked. All 6 pages also include the GTM `<noscript>` fallback.
+- **Google Search Console verification** — `<meta name="google-site-verification" content="SHiXDtI53SYYm8fTX3sc0krsWfOMtBkuvkVCVTslmsc">` is in the `<head>` of all 6 pages.
 - **`ADS-SETUP.md`** — step-by-step guide for GA4 verification, AdSense approval, `ads.txt`, ad slots, consent (EEA/UK) and IndexNow.
 - **IndexNow** — key file `3e28cd772b4dcbfd0620067dcab3b686.txt`, sender `scripts/indexnow.mjs` (reads all 6 sitemap URLs), and GitHub Action `.github/workflows/indexnow.yml` which submits every sitemap URL after relevant pushes to `main`.
 
@@ -53,7 +54,7 @@ Hosted on GitHub Pages (branch `main` / root).
 | `terms-and-conditions/index.html` | Clean URL `/terms-and-conditions/`: Terms & Conditions |
 | `disclaimer/index.html` | Clean URL `/disclaimer/`: Disclaimer |
 | `*.html` (root stubs) | Redirects for the old `.html` URLs to the clean directories |
-| `site-config.js` | GA4 / AdSense IDs, `forceTracking` and ad slot configuration |
+| `site-config.js` | GA4 / GTM / AdSense IDs, `forceTracking` and ad slot configuration |
 | `site-tracking.js` | Conditionally loads GA4 and AdSense, mounts ad slots, skips local previews |
 | `ADS-SETUP.md` | Setup instructions for GA4, AdSense, ads.txt and IndexNow |
 | `llms.txt` | Concise AI reference: alternate names, clean URLs, facts and policies |
@@ -77,7 +78,7 @@ Open `index.html` directly in a modern browser for the home tool, or serve the f
 - `og:url`, `og:image`, `twitter:image`, `sitemap.xml` (6 clean URLs), `robots.txt` and JSON-LD URLs use the live GitHub Pages URLs.
 - Main `WebApplication` JSON-LD includes 20 alternate names plus `"Morse."`.
 - About + legal pages each have a unique title, meta description, canonical, OG/Twitter tags, `AboutPage`/`WebPage` + `BreadcrumbList` JSON-LD, visible breadcrumbs and table of contents.
-- Next: submit `https://text-to-morse-code.github.io/sitemap.xml` in Google Search Console and Bing Webmaster Tools (IndexNow notifies Bing on every relevant push), then follow the plan in `SEO-CHECKLIST.md`.
+- Search Console verification meta tag is live on all pages; submit `https://text-to-morse-code.github.io/sitemap.xml` in Google Search Console and Bing Webmaster Tools (IndexNow notifies Bing on every relevant push), then follow the plan in `SEO-CHECKLIST.md`.
 
 ## Keywords covered
 

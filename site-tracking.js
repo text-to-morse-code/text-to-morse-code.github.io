@@ -4,6 +4,7 @@
    Reads window.MORSE_CONFIG (site-config.js) and only loads third-party
    scripts when a valid ID is present. With empty IDs nothing is loaded.
 
+   - Google Tag Manager: container script + dataLayer gtm.start event
    - GA4: gtag.js page view + window.morseTrack(name, params) helper
    - AdSense: Auto ads script + optional manual <ins class="adsbygoogle">
      units mounted into .ad-slot[data-ad-slot] containers.
@@ -29,13 +30,25 @@
   var isLocalHost = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(window.location.hostname) || window.location.protocol === 'file:';
   if (isLocalHost && cfg.forceTracking !== true) return;
 
+  /* Shared dataLayer + gtag helper (used by GTM and GA4). */
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() {
+    window.dataLayer.push(arguments);
+  };
+
+  /* ------------------------------------------- Google Tag Manager (GTM) */
+  var gtmId = String(cfg.gtmContainerId || '').trim();
+  if (/^GTM-[A-Z0-9]{5,}$/i.test(gtmId)) {
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var gtmScript = document.createElement('script');
+    gtmScript.async = true;
+    gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId);
+    document.head.appendChild(gtmScript);
+  }
+
   /* ---------------------------------------------------------------- GA4 */
   var gaId = String(cfg.ga4MeasurementId || '').trim();
   if (/^G-[A-Z0-9]{6,}$/i.test(gaId)) {
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag() {
-      window.dataLayer.push(arguments);
-    };
     window.gtag('js', new Date());
     window.gtag('config', gaId);
     var gaScript = document.createElement('script');

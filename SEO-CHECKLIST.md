@@ -59,7 +59,8 @@ Companion document: `COMPETITOR-SEO-ANALYSIS.md` (audit of the current top 3 pag
 - [x] Clean URL structure: every subpage is a directory `index.html` with a self-referencing trailing-slash canonical; internal links use relative clean URLs; header/footer logo always loads `/`; old root `.html` URLs are lightweight redirect stubs (`noindex`, canonical + meta refresh + JS preserving query/hash); `/index.html` is normalised to `/` client-side.
 - [x] `llms.txt` — rewritten AI reference with description, alternate names, key facts, all page URLs, how-to steps, limitations, contact and link to `llms-full.txt`.
 - [x] `llms-full.txt` — complete plain-text reference: overview, chart (all 54 codes), 8 examples, 30 FAQ answers, About section, how-to steps and policy summary.
-- [x] Automated tests on this machine: **84 home functional + 89 feature + 41 audio-generator + 45 home SEO/visual + 40 audio-converter page + 17 audio-converter SEO/visual + 72 site-extras (clean URLs, redirect stubs, About + legal pages, alternate names, llms, IndexNow, GA4/ads wiring) checks — all passing.**
+- [x] Google Search Console verification meta tag (`google-site-verification: SHiXDtI53SYYm8fTX3sc0krsWfOMtBkuvkVCVTslmsc`) in the `<head>` of all 6 pages; Google Tag Manager (`GTM-55L2NL8Z`) script + noscript fallback on all 6 pages.
+- [x] Automated tests on this machine: **84 home functional + 89 feature + 41 audio-generator + 45 home SEO/visual + 40 audio-converter page + 17 audio-converter SEO/visual + 74 site-extras (clean URLs, redirect stubs, About + legal pages, alternate names, llms, IndexNow, GTM/GA4/GSC/ads wiring) checks — all passing.**
 
 ### Morse Code Audio Converter page (`morse-code-audio-converter/`)
 
@@ -88,10 +89,11 @@ Companion document: `COMPETITOR-SEO-ANALYSIS.md` (audit of the current top 3 pag
 
 ### Analytics, ads and IndexNow (config-driven)
 
-- [x] `site-config.js` — **GA4 measurement ID `G-6T2DVHLLBP` is set**; `adsensePublisherId` is still empty (waiting on AdSense approval); `adsenseAutoAds` and six optional manual `adsenseSlots` (`homeTop`, `homeMid`, `homeBottom`, `converterTop`, `converterBottom`, `legalBottom`); `forceTracking: false` keeps localhost/127.0.0.1/file:// previews out of analytics.
-- [x] `site-tracking.js` — validates IDs, skips all tracking on local previews unless `forceTracking: true`, injects GA4 `gtag.js` only with a valid `G-…` ID, exposes `window.morseTrack()`, injects AdSense Auto ads only with a valid `ca-pub-…` ID, mounts manual `<ins class="adsbygoogle">` units only for configured slot IDs and never breaks the tools if blocked.
+- [x] `site-config.js` — **GA4 measurement ID `G-6T2DVHLLBP` and GTM container `GTM-55L2NL8Z` are set**; `adsensePublisherId` is still empty (waiting on AdSense approval); `adsenseAutoAds` and six optional manual `adsenseSlots` (`homeTop`, `homeMid`, `homeBottom`, `converterTop`, `converterBottom`, `legalBottom`); `forceTracking: false` keeps localhost/127.0.0.1/file:// previews out of analytics.
+- [x] `site-tracking.js` — validates IDs, skips all tracking on local previews unless `forceTracking: true`, loads Google Tag Manager (`gtm.js?id=GTM-55L2NL8Z` with `gtm.start`/`gtm.js` dataLayer push), injects GA4 `gtag.js` only with a valid `G-…` ID, exposes `window.morseTrack()`, injects AdSense Auto ads only with a valid `ca-pub-…` ID, mounts manual `<ins class="adsbygoogle">` units only for configured slot IDs and never breaks the tools if blocked. Privacy Policy and About page disclose GTM, GA4 and optional AdSense.
 - [x] Ad containers are hidden (`hidden` attribute, no layout gap) until configured; ads are labelled "Advertisement"; page footers and legal copy disclose analytics/ads.
-- [x] **GA4 configured:** `G-6T2DVHLLBP` (live on the production domain).
+- [x] **GTM + GA4 configured:** GTM `GTM-55L2NL8Z` and GA4 `G-6T2DVHLLBP` (live on the production domain; localhost/file:// skipped).
+- [x] **GSC verification:** meta tag `SHiXDtI53SYYm8fTX3sc0krsWfOMtBkuvkVCVTslmsc` on all pages.
 - [x] **Still waiting on AdSense:** Publisher ID (`ca-pub-…`) and optional ad unit slot IDs. Add them in `site-config.js` (and create `ads.txt` after AdSense approval) — full steps in `ADS-SETUP.md`.
 - [x] IndexNow: key file `3e28cd772b4dcbfd0620067dcab3b686.txt`, `scripts/indexnow.mjs` (reads all 6 clean sitemap URLs, supports dry-run), and GitHub Action `.github/workflows/indexnow.yml` (runs on relevant pushes to `main` + manual dispatch).
 - [x] Tracking/ads wiring tested with simulated IDs: GA4 config + custom event, AdSense script URL, only configured slots mounted with correct `data-ad-client`/`data-ad-slot`, no console errors.
@@ -130,7 +132,7 @@ The site is live on GitHub Pages at **https://text-to-morse-code.github.io/** (r
 ## 3. Launch-day indexing steps
 
 1. The site is already deployed at `https://text-to-morse-code.github.io/` (HTTPS via GitHub Pages).
-2. Google Search Console → add **URL-prefix** property `https://text-to-morse-code.github.io/` (or a Domain property if you add a custom domain) → verify → **Sitemaps** → submit `https://text-to-morse-code.github.io/sitemap.xml` → **URL Inspection** → Request indexing for the homepage.
+2. Google Search Console → add **URL-prefix** property `https://text-to-morse-code.github.io/` (HTML-tag verification is already satisfied by the `google-site-verification` meta tag on all pages) → verify → **Sitemaps** → submit `https://text-to-morse-code.github.io/sitemap.xml` → **URL Inspection** → Request indexing for `/`, `/morse-code-audio-converter/`, `/about-us/` and the legal pages.
 3. Bing Webmaster Tools → add the site (or import from Search Console) → submit the sitemap. IndexNow is configured (key file, `scripts/indexnow.mjs`, GitHub Action) and submits all 6 clean sitemap URLs on relevant pushes to `main`.
 4. PageSpeed Insights → confirm field/lab scores (test `/`, `/morse-code-audio-converter/`, `/about-us/`, `/privacy-policy/`, `/terms-and-conditions/`, `/disclaimer/`); Search Console → check pages are indexed (`site:text-to-morse-code.github.io`) and that only clean URLs appear (no `/index.html` or legacy `.html` pages).
 5. Validate rich results: Google Rich Results Test / Schema Markup Validator for both `WebApplication` nodes, both `HowTo` nodes and `FAQPage`.
