@@ -1,11 +1,14 @@
 # Morse. — Text to Morse Code Translator, Decoder & Audio Converter
 
-A free, single-page Morse code website built with plain HTML, CSS and JavaScript. No frameworks, no build step, no ads, no trackers and no third-party requests.
+A free, multi-page Morse code website built with plain HTML, CSS and JavaScript. No frameworks and no build step. Each tool page is self-contained with embedded fonts and works offline; analytics, ads and IndexNow are wired in and stay off until IDs are configured.
 
 **Live home page:** https://text-to-morse-code.github.io/
 **Live Morse Code Audio Converter page:** https://text-to-morse-code.github.io/morse-code-audio-converter.html
+**Privacy Policy:** https://text-to-morse-code.github.io/privacy-policy.html
+**Terms & Conditions:** https://text-to-morse-code.github.io/terms-and-conditions.html
+**Disclaimer:** https://text-to-morse-code.github.io/disclaimer.html
 
-Hosted on GitHub Pages (branch `main` / root). Both pages can also be opened directly in a browser.
+Hosted on GitHub Pages (branch `main` / root). Pages can also be opened directly in a browser.
 
 ## Tools
 
@@ -16,7 +19,7 @@ Hosted on GitHub Pages (branch `main` / root). Both pages can also be opened dir
 - **Flash light mode** — watch the signal on a flashing on-screen lamp.
 - **Morse code chart** — 54 interactive tiles plus a plain 27-row table with all 54 character/code pairs.
 - **History timeline** — how and when Morse code was invented (1832–today).
-- **Guide + 30-question FAQ** — timing, WPM/PARIS, Farnsworth, numbers, ABCs, SOS variants, prosigns, common mistakes, privacy, audio converter vs generator and more.
+- **Guide + 30-question FAQ** — timing, WPM/PARIS, Farnsworth, numbers, ABCs, SOS variants, prosigns, common mistakes, privacy, audio converter vs generator and more. Includes a dofollow editorial link to the Monkey Typing speed test.
 
 **Morse Code Audio Converter page (`morse-code-audio-converter.html`)**
 - Upload a Morse code audio file (WAV, MP3, OGG, M4A, FLAC, AAC, WebM — up to 25 MB / 5 minutes) and convert the beeps into plain text.
@@ -24,28 +27,47 @@ Hosted on GitHub Pages (branch `main` / root). Both pages can also be opened dir
 - Automatic tone/gap detection, dot-length estimation, estimated WPM, waveform preview with detected tones highlighted in amber plus a playback progress marker, copy and TXT download.
 - Includes a "Try sample audio (SOS)" button, tips, how-it-works cards, 8 FAQs and full schema (WebApplication, HowTo, BreadcrumbList, FAQPage).
 
+## Analytics, ads and IndexNow
+
+- **`site-config.js`** — single place for your IDs: `ga4MeasurementId`, `adsensePublisherId`, `adsenseAutoAds` and optional manual `adsenseSlots`.
+- **`site-tracking.js`** — loads GA4 and/or AdSense only when a valid ID is present. With empty IDs nothing third-party is requested. Manual ad containers (`.ad-slot[data-ad-slot]`) stay hidden until both a publisher ID and slot ID exist.
+- **`ADS-SETUP.md`** — step-by-step guide for GA4, AdSense approval, `ads.txt`, ad slots, consent (EEA/UK) and verification.
+- **IndexNow** — key file `3e28cd772b4dcbfd0620067dcab3b686.txt`, sender `scripts/indexnow.mjs`, and GitHub Action `.github/workflows/indexnow.yml` which submits every sitemap URL after pushes to `main`.
+
 ## Files
 
 | File | Purpose |
 |---|---|
 | `index.html` | Home page: translator, decoder, audio generator, chart, history, guide and FAQ |
 | `morse-code-audio-converter.html` | Separate page: upload Morse code audio → plain text |
+| `privacy-policy.html` | Privacy Policy (data, cookies, GA4, AdSense, rights) |
+| `terms-and-conditions.html` | Terms & Conditions |
+| `disclaimer.html` | Disclaimer (accuracy, audio limits, no emergency advice, ads disclosure) |
+| `site-config.js` | GA4 / AdSense IDs and ad slot configuration (empty = off) |
+| `site-tracking.js` | Conditionally loads GA4 and AdSense, mounts ad slots |
+| `ADS-SETUP.md` | Setup instructions for GA4, AdSense, ads.txt and IndexNow |
+| `llms.txt` | Concise site description, alternate names, URLs and facts for AI assistants |
+| `llms-full.txt` | Complete plain-text reference: chart, examples, 30 FAQ answers and policies |
+| `3e28cd772b4dcbfd0620067dcab3b686.txt` | IndexNow key file |
+| `scripts/indexnow.mjs` | Submits sitemap URLs to the IndexNow API |
+| `.github/workflows/indexnow.yml` | Automatic IndexNow ping after pushes to `main` |
 | `og-image.png` | 1200×630 social share image |
 | `robots.txt` | Crawler rules |
-| `sitemap.xml` | Sitemap template (replace `YOUR-DOMAIN.com`) |
-| `llms.txt` | Short description and key facts for AI assistants |
-| `SEO-CHECKLIST.md` | On-page SEO checklist, keyword map and 7-day launch plan |
+| `sitemap.xml` | Sitemap with all five pages |
+| `SEO-CHECKLIST.md` | On-page SEO checklist, keyword map and launch plan |
 | `COMPETITOR-SEO-ANALYSIS.md` | Audit of the top 3 ranking pages and their weak points |
 
 ## Run locally
 
-Open `index.html` or `morse-code-audio-converter.html` in any modern browser. Everything (including fonts) is embedded, so both pages work offline.
+Open `index.html`, `morse-code-audio-converter.html` or any legal page in a modern browser. Fonts are embedded so pages work offline; `site-config.js` and `site-tracking.js` sit alongside them.
 
 ## Live SEO setup
 
-- Canonical URLs: `https://text-to-morse-code.github.io/` and `https://text-to-morse-code.github.io/morse-code-audio-converter.html`
-- `og:url`, `og:image`, `twitter:image`, `sitemap.xml` (both pages), `robots.txt` and JSON-LD URLs are set to the live GitHub Pages URLs.
-- Next: submit `https://text-to-morse-code.github.io/sitemap.xml` in Google Search Console and Bing Webmaster Tools, then follow the 7-day plan in `SEO-CHECKLIST.md`.
+- Canonical URLs: home, audio converter, privacy policy, terms and disclaimer under `https://text-to-morse-code.github.io/`.
+- `og:url`, `og:image`, `twitter:image`, `sitemap.xml` (5 URLs), `robots.txt` and JSON-LD URLs use the live GitHub Pages URLs.
+- Main `WebApplication` JSON-LD includes 20 alternate names (Text to Morse, Morse Code Converter, Morse Encoder, etc.) plus the short brand name.
+- Legal pages each have a unique title, meta description, canonical, OG/Twitter tags, `WebPage` + `BreadcrumbList` JSON-LD, visible breadcrumbs and table of contents.
+- Next: submit `https://text-to-morse-code.github.io/sitemap.xml` in Google Search Console and Bing Webmaster Tools (IndexNow notifies Bing on every push), then follow the plan in `SEO-CHECKLIST.md`.
 
 ## Keywords covered
 

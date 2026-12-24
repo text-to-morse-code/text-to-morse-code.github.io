@@ -28,9 +28,9 @@ Data was collected from the live pages (24 Dec 2026) using a headless Chrome aud
 | Audio | No | Yes + light + vibrate + telegraph/radio style + Farnsworth + volume + multi-alphabet | Yes + flash + microphone decoder + multi-alphabet | **Home: Morse Code Audio Generator (Morse/plain text → waveform + WAV, speed 5–40 WPM, tone 350–900 Hz, volume, Farnsworth, flash light). Separate page: Morse Code Audio Converter — upload a Morse audio file → decoded plain text, waveform preview, WPM/dot stats, TXT download** |
 | Reverse Morse → text | Not on the page (separate tool) | Yes | Yes | **Yes (mode toggle, round-trips current result)** |
 | Custom signal characters | Yes (short/long symbols + `?input=&dot=&dash=` URL) | No | No | **Yes (More options + `?dot=&dash=` and `?input=`/`?text=` URL support)** |
-| Page weight / requests | ~286 KB transfer, 53 resources, 5,056 DOM nodes, 435 KB HTML, 222 images (220 missing alt) | ~89 KB HTML + ad/network scripts (pub.network etc.), 800 nodes, 92 links | ~523 KB transfer, 94 resources, 1,436 DOM nodes, 486 links | **Home: ~147 KB gzipped / ~379 KB raw; Audio Converter page: ~116 KB gzipped / ~208 KB raw. Both: 1 document request each, embedded fonts, 0 third-party requests** |
-| Third-party requests / privacy | Analytics + ads/upsell | Ads + external scripts/shop/donations | Ads + large cross-site app navigation | **None. No analytics, no external fonts, no trackers; works offline from a saved file** |
-| Lab Lighthouse (local, 24 Dec 2026, latest build) | Not run | Not run | Not run | **Home: Mobile 71 / Desktop 90. Audio Converter page: Mobile 79 / Desktop 99** — all four runs score 100 in Accessibility, Best Practices and SEO |
+| Page weight / requests | ~286 KB transfer, 53 resources, 5,056 DOM nodes, 435 KB HTML, 222 images (220 missing alt) | ~89 KB HTML + ad/network scripts (pub.network etc.), 800 nodes, 92 links | ~523 KB transfer, 94 resources, 1,436 DOM nodes, 486 links | **Home: ~148 KB gzipped / ~382 KB raw; Audio Converter: ~117 KB gzipped / ~217 KB raw; legal pages: ~104–106 KB gzipped. Embedded fonts, 0 third-party requests while analytics/ad IDs are empty** |
+| Third-party requests / privacy | Analytics + ads/upsell | Ads + external scripts/shop/donations | Ads + large cross-site app navigation | **Core tools run locally; fonts embedded; works offline. Optional GA4 + AdSense are config-driven and off while IDs are empty. Full Privacy Policy, Terms & Conditions and Disclaimer pages** |
+| Lab Lighthouse (local, 24 Dec 2026, latest runs) | Not run | Not run | Not run | **Home: Mobile 60–71 / Desktop 90. Audio Converter: Mobile 77–79 / Desktop 99–100. Legal pages: Mobile 78–90** — every run scores **100 in Accessibility, Best Practices and SEO** |
 
 ---
 
@@ -110,11 +110,11 @@ Data was collected from the live pages (24 Dec 2026) using a headless Chrome aud
 | Common mistakes | Guide H3 #6 (5 specific mistakes with counter-examples) |
 | SOS, prosigns, ham radio shorthand (AR, SK, BT, K, CQ, DE, 73, 88) | Guide H3 #7 + FAQ #4 + FAQ #17 |
 | History (1832 idea, 1837 patent, 1838 code, 1844 first message, 1865 standard, 1901–1908 radio/SOS, 1912 Titanic, today) | Dedicated **History section** with short-answer intro + 8-entry timeline + quick facts; guide H3 #1/#7/#8; FAQ #19/#20 |
-| AI-assistant / answer-engine summary | Hero short description + "Quick summary" box at top of guide + `llms.txt` |
+| AI-assistant / answer-engine summary | Hero short description + "Quick summary" box at top of guide + rewritten `llms.txt` + full `llms-full.txt` (chart, examples, 30 FAQ answers) + 20 `alternateName` entries in JSON-LD |
 | Non-Latin / other alphabets (Cyrillic, Arabic, Hebrew, Greek, American Morse) | Guide H3 #8 + FAQ #15/#16 (honest about support) |
 | Case sensitivity, accented Latin letters | FAQ #5 + guide H3 #1/#8 + parser folds `é → E`, `ü → U` |
 | Unsupported characters / cleanup | Warning note + FAQ #7/#15 |
-| Privacy, offline use | Guide H3 #9 + FAQ #18 (page is self-contained with embedded fonts and zero third-party requests) |
+| Privacy, offline use | Guide H3 #9 + FAQ #18 + dedicated Privacy Policy, Terms & Conditions and Disclaimer pages; tools are self-contained with embedded fonts and zero third-party requests until analytics/ad IDs are configured |
 | Accessibility & readability | Labels, ARIA pressed states, focus styles, reduced-motion CSS, flash warning, alt-free icons, Lighthouse Accessibility 100 |
 
 ---
@@ -138,12 +138,12 @@ These are feature/path-authority gaps, not on-page SEO gaps. They are listed hon
 - 30 FAQs on home vs 8 / 0 / 0, plus 8 FAQs on the separate audio-converter page.
 - Home schema: 2 WebApplication + 2 HowTo + FAQPage; audio-converter page: WebApplication + HowTo + BreadcrumbList + FAQPage.
 - More unique content (~4,650 words on home incl. guide, history, 30 FAQs, chart and audio generator, plus a dedicated audio-converter page) than Coddy (~611) or morsecode.world (~950); onlinetexttools has more words only because of its giant tool directory.
-- Dedicated **Morse Code Audio Converter page** (audio file upload → plain text with waveform preview) *and* a home **Morse Code Audio Generator** (text → beeps + WAV), plus history timeline (1832–today) and AI-friendly summary (`llms.txt` + quick summary) that none of the three pages provide.
+- Dedicated **Morse Code Audio Converter page** (audio file upload → plain text with waveform preview) *and* a home **Morse Code Audio Generator** (text → beeps + WAV), plus history timeline (1832–today), full legal trust pages (Privacy, Terms, Disclaimer), 20 JSON-LD alternate names, and AI-friendly `llms.txt` + `llms-full.txt` that none of the three pages provide.
 - Full keyword-cluster coverage: text to morse code, morse code decoder, morse code chart, morse code numbers, morse code abcs, translate morse code, morse code tools, SOS variants, morse code audio converter and convert Morse code audio to text.
 - Custom symbols + reverse mode + audio + flash + WAV + share in one page.
-- Single self-contained HTML file with embedded fonts, no third-party requests, no ads, no analytics.
+- Self-contained tool pages with embedded fonts and no third-party requests while analytics/ad IDs are empty; GA4, AdSense and IndexNow are wired and config-driven (`site-config.js`, `ADS-SETUP.md`).
 - No duplicate H1s, no missing-alt images, no upsell walls.
-- Local Lighthouse: 100 Accessibility, 100 Best Practices, 100 SEO (mobile & desktop).
+- Local Lighthouse: 100 Accessibility, 100 Best Practices and 100 SEO across home, audio converter and all three legal pages (lab performance varies: desktop 90–100, mobile 60–90).
 
 **Where they still lead**
 - **Domain authority and backlinks** — morsecode.world (running since 2015) and the other established domains will have far more trust signals than a brand-new site.

@@ -28,7 +28,29 @@
     {
       "@type": "WebApplication",
       "name": "Text to Morse Code Translator",
-      "alternateName": "Morse.",
+      "alternateName": [
+        "Morse.",
+        "Text to Morse Code",
+        "Text to Morse",
+        "Text Morse Code",
+        "Text Morse",
+        "Morse Code Translator",
+        "Morse Translator",
+        "Morse Code Converter",
+        "Morse Converter",
+        "Morse Code Encoder",
+        "Morse Encoder",
+        "Morse Code Generator",
+        "Morse Generator",
+        "Text Morse Code Translator",
+        "Text Morse Code Converter",
+        "Text Morse Code Encoder",
+        "Text Morse Code Generator",
+        "Text to Morse Converter",
+        "Text to Morse Encoder",
+        "Text to Morse Generator",
+        "Text Morse Translator"
+      ],
       "url": "https://text-to-morse-code.github.io/",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any",
@@ -286,7 +308,7 @@
           "name": "Is my text private, and can I use the tool offline?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Your message stays in your browser and is never sent to our servers. The translator is a single HTML page with embedded fonts that runs locally with no account or upload, so it even works offline from a saved copy."
+            "text": "Your message stays in your browser and is never sent to our servers. The translator is a single HTML page with embedded fonts that runs locally with no account or upload, so it even works offline from a saved copy. Optional analytics and advertising, if enabled, may load third-party scripts as described in our Privacy Policy."
           }
         },
         {
@@ -2649,6 +2671,9 @@
     }
     .footer-note a { color: var(--amber); font-weight: 600; text-decoration: none; }
     .footer-note a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: .76rem; font-weight: 600; }
+    .footer-legal a { color: rgba(248, 242, 230, .68); text-decoration: none; transition: color .2s ease; }
+    .footer-legal a:hover { color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
     .back-top {
       display: inline-flex;
       align-items: center;
@@ -3031,6 +3056,7 @@
       .site-footer { padding: 22px 0 26px; }
       .footer-inner { justify-content: flex-start; }
       .footer-note { flex: 1 1 100%; order: 3; }
+      .footer-legal { flex: 1 1 100%; order: 4; }
       .back-top { margin-left: auto; }
       .toast { bottom: 14px; gap: 10px; padding: 9px 10px 9px 15px; font-size: .76rem; border-radius: 18px; }
     }
@@ -3059,7 +3085,14 @@
       .ticker-track { animation: none !important; transform: none !important; }
       .ticker { overflow-x: auto; }
     }
+    /* Advertising slots — hidden until AdSense IDs are set in site-config.js */
+    .ad-slot { max-width: 970px; margin: clamp(20px, 3vw, 36px) auto; text-align: center; }
+    .ad-slot.is-live { min-height: 90px; padding-top: 4px; }
+    .ad-slot.is-live::before { content: "Advertisement"; display: block; margin-bottom: 6px; font-family: var(--mono); font-size: .58rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); opacity: .72; }
+    .ad-slot .adsbygoogle { min-height: 90px; }
   </style>
+  <script src="site-config.js"></script>
+  <script src="site-tracking.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#tool">Skip to the translator</a>
@@ -3407,6 +3440,11 @@
       </div>
     </section>
 
+    <!-- Ad slot: after Audio Generator -->
+    <div class="container">
+      <div class="ad-slot" data-ad-slot="homeTop" aria-label="Advertisement" hidden></div>
+    </div>
+
     <!-- ============================ Ticker ============================ -->
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
@@ -3563,6 +3601,11 @@
       </div>
     </section>
 
+    <!-- Ad slot: between History and Guide -->
+    <div class="container">
+      <div class="ad-slot" data-ad-slot="homeMid" aria-label="Advertisement" hidden></div>
+    </div>
+
     <!-- ============================ Guide + FAQ ============================ -->
     <section class="guide" id="guide" aria-labelledby="guide-title">
       <div class="container">
@@ -3600,9 +3643,8 @@
 
             <h3>Morse code timing: dots, dashes, WPM, and Farnsworth</h3>
             <p>Morse code is built on a single unit of time. A dot lasts <strong>one unit</strong> and a dash lasts <strong>three units</strong>. Symbols inside the same letter are separated by one unit, letters by three units, and words by seven units. That rhythm is what makes Morse readable by ear, whether someone is tapping a key or sending radio signals.</p>
-            <p>Speed is measured in <strong>words per minute (WPM)</strong> using the PARIS standard. One dot unit equals 1.2 ÷ WPM seconds, so at 20 WPM a dot lasts 60 ms and a dash lasts 180 ms; the default 18 WPM gives a dot of about 67 ms. You can set the character speed from <strong>5 to 40 WPM</strong> with the Speed slider.</p>
+            <p>Speed is measured in <strong>words per minute (WPM)</strong> using the PARIS standard. One dot unit equals 1.2 ÷ WPM seconds, so at 20 WPM a dot lasts 60 ms and a dash lasts 180 ms; the default 18 WPM gives a dot of about 67 ms. You can set the character speed from <strong>5 to 40 WPM</strong> with the Speed slider. To benchmark your own keyboard speed against those numbers, the free <a class="inline-link" href="https://monkeytyping.net" target="_blank" rel="noopener">Monkey Typing</a> speed test measures your WPM, accuracy and consistency in real time.</p>
             <p><strong>Farnsworth timing</strong> keeps characters at the chosen character speed but lengthens the gaps between letters and words so the overall message is slower. Open <em>More options</em> and set Farnsworth spacing below the character speed — for example, 30 WPM characters with 15 WPM spacing — to practise recognising letters quickly while keeping the message manageable. Some training programmes also use Wordsworth timing, which stretches only the gaps between words; this translator follows standard timing and Farnsworth spacing.</p>
-            <p>Speed testing is a simple way to track progress. If you want to benchmark your typing alongside your Morse code practice, the free <a class="inline-link" href="https://monkeytyping.net" target="_blank" rel="noopener">Monkey Typing</a> speed test measures your WPM, raw WPM, accuracy and consistency in real time. Short, regular tests make it easy to see whether your practice at 5 to 40 WPM is actually paying off.</p>
 
             <h3>Morse code numbers: 0 to 9</h3>
             <p>Every Morse code number is exactly five symbols long, which makes digits easy to recognise in a stream of dots and dashes. The pattern counts up from 1 to 5 and back down from 6 to 0:</p>
@@ -3699,7 +3741,7 @@
 
             <h3>Privacy, accessibility, and offline use</h3>
             <p>The translator is a single self-contained HTML page with embedded fonts that runs entirely in your browser. Your message is never uploaded to a server, audio is generated with the Web Audio API, and WAV files are assembled on your device. Optional sharing works by placing your message and settings in the page URL — nothing is stored online.</p>
-            <p>Every control is reachable by keyboard, labels are provided for screen readers, and animations respect the reduced-motion setting. The Flash light mode uses an on-screen lamp rather than a full-screen strobe, and it is optional. There are no third-party scripts, trackers, or font requests, so a saved copy keeps working without an internet connection.</p>
+            <p>Every control is reachable by keyboard, labels are provided for screen readers, and animations respect the reduced-motion setting. The Flash light mode uses an on-screen lamp rather than a full-screen strobe, and it is optional. Fonts are embedded and the translator runs locally, so a saved copy keeps working without an internet connection. If analytics or advertising are enabled on this site, they load as separate third-party scripts, as explained in our <a class="inline-link" href="privacy-policy.html">Privacy Policy</a>.</p>
             <p class="guide-updated">Last reviewed and updated: December 24, 2026.</p>
           </div>
 
@@ -3799,7 +3841,7 @@
             </details>
             <details class="faq-item">
               <summary>Is my text private, and can I use the tool offline?<span class="faq-icon" aria-hidden="true"></span></summary>
-              <div class="faq-answer"><p>Your message stays in your browser and is never sent to our servers. The translator is a single HTML page with embedded fonts that runs locally with no account or upload, so it even works offline from a saved copy.</p></div>
+              <div class="faq-answer"><p>Your message stays in your browser and is never sent to our servers. The translator is a single HTML page with embedded fonts that runs locally with no account or upload, so it even works offline from a saved copy. Optional analytics and advertising, if enabled, may load third-party scripts as described in our <a href="privacy-policy.html">Privacy Policy</a>.</p></div>
             </details>
             <details class="faq-item">
               <summary>Who invented Morse code?<span class="faq-icon" aria-hidden="true"></span></summary>
@@ -3854,6 +3896,11 @@
       </div>
     </section>
 
+    <!-- Ad slot: after Guide / FAQ -->
+    <div class="container">
+      <div class="ad-slot" data-ad-slot="homeBottom" aria-label="Advertisement" hidden></div>
+    </div>
+
     <!-- ============================ How it works + footer ============================ -->
     <div class="dark-tail">
       <section class="how" id="how" aria-labelledby="how-title">
@@ -3895,6 +3942,11 @@
             <span class="brand-name">MORSE<span>.</span></span>
           </a>
           <p class="footer-note">Dot, dash, done. Made for the love of simple tools. · <a href="morse-code-audio-converter.html">Morse Code Audio Converter</a></p>
+          <nav class="footer-legal" aria-label="Legal">
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+            <a href="disclaimer.html">Disclaimer</a>
+          </nav>
           <a class="back-top" href="#top">
             Back to top
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>

@@ -33,28 +33,31 @@ Companion document: `COMPETITOR-SEO-ANALYSIS.md` (audit of the current top 3 pag
 
 **Structured data (JSON-LD)**
 - [x] `WebApplication` × 2 — "Text to Morse Code Translator" and "Morse Code Audio Generator", each with free offer, feature list, accessibility, language and dateModified (no fake ratings/reviews).
+- [x] Main `WebApplication` `alternateName` is an array: `"Morse."` plus 20 alternate names (Text to Morse Code, Text to Morse, Text Morse Code, Text Morse, Morse Code Translator, Morse Translator, Morse Code Converter, Morse Converter, Morse Code Encoder, Morse Encoder, Morse Code Generator, Morse Generator, Text Morse Code Translator, Text Morse Code Converter, Text Morse Code Encoder, Text Morse Code Generator, Text to Morse Converter, Text to Morse Encoder, Text to Morse Generator, Text Morse Translator).
 - [x] `HowTo` × 2 — "How to convert text to Morse code" and "How to generate Morse code audio", 4 steps each matching the visible instructions.
 - [x] `FAQPage` — 30 questions; visible Q&A verified to match schema text exactly.
 
 **UX, accessibility & trust**
 - [x] Mobile-first responsive layout tested from 320px to 1440px with no horizontal overflow.
 - [x] Accessible names for every control, labelled inputs/sliders, `aria-pressed` mode toggle, focus-visible styles, reduced-motion support, flash-light photosensitivity warning.
-- [x] Lab Lighthouse (local gzip server, 24 Dec 2026, latest build):
-  - Home page: Mobile **71 / 100 / 100 / 100**, Desktop **90 / 100 / 100 / 100**
-  - Morse Code Audio Converter page: Mobile **79 / 100 / 100 / 100**, Desktop **99 / 100 / 100 / 100**
-  - (Performance / Accessibility / Best Practices / SEO; lab scores fluctuate between runs, mobile uses simulated slow 4G + 4× CPU.)
-- [x] No ads, no sign-up, no uploads. Message, audio and WAV files stay in the browser.
+- [x] Lab Lighthouse (local gzip server, 24 Dec 2026, latest runs):
+  - Home page: Mobile **60–71**, Desktop **90** — Accessibility 100, Best Practices 100, SEO 100
+  - Morse Code Audio Converter page: Mobile **77–79**, Desktop **99–100** — Accessibility 100, Best Practices 100, SEO 100
+  - Legal pages (Privacy, Terms, Disclaimer): Mobile **78–90** — Accessibility 100, Best Practices 100, SEO 100
+  - (Performance / Accessibility / Best Practices / SEO; lab performance fluctuates between runs, mobile uses simulated slow 4G + 4× CPU.)
+- [x] No sign-up, no uploads. Message, audio and WAV files stay in the browser. Analytics and ads are optional and config-driven (see below); none of the tools are gated behind ads.
 
 **Performance & technical**
-- [x] Single self-contained HTML document: CSS, JS and fonts embedded; **zero third-party requests**.
+- [x] Tool pages are self-contained HTML documents: CSS, JS and fonts embedded. **Zero third-party requests while analytics/ad IDs are empty** (`site-config.js`); only `site-config.js` and `site-tracking.js` are local same-origin files.
 - [x] `content-visibility: auto` on below-the-fold sections for faster first render.
 - [x] 5 embedded WOFF2 font files (Manrope variable, Instrument Serif regular + italic, DM Mono 400/500), total ~97 KB; works from `file://` too.
 - [x] Semantic landmarks (`header`, `nav`, `main`, `footer`), one H1, ordered H2/H3s, `<table>` with `caption`/`th scope`.
 - [x] Lazy/robust JS: no libraries, event delegation where helpful, no console errors across tested viewports.
 - [x] `robots.txt` (allows crawling).
-- [x] `sitemap.xml` template (one URL).
-- [x] `llms.txt` — short AI-assistant description, key facts, page sections and history summary for AI crawlers/answer engines.
-- [x] Automated tests on this machine: **84 home functional + 89 feature + 41 audio-generator + 44 home SEO/visual + 40 audio-converter page + 17 audio-converter SEO/visual checks — all passing.**
+- [x] `sitemap.xml` — five live URLs: home, audio converter, privacy policy, terms & conditions, disclaimer.
+- [x] `llms.txt` — rewritten AI reference with description, alternate names, key facts, all page URLs, how-to steps, limitations, contact and link to `llms-full.txt`.
+- [x] `llms-full.txt` — complete plain-text reference: overview, chart (all 54 codes), 8 examples, 30 FAQ answers, how-to steps and policy summary.
+- [x] Automated tests on this machine: **84 home functional + 89 feature + 41 audio-generator + 45 home SEO/visual + 40 audio-converter page + 17 audio-converter SEO/visual + 55 site-extras (legal pages, alternate names, llms, IndexNow, tracking/ads wiring) checks — all passing.**
 
 ### Morse Code Audio Converter page (`morse-code-audio-converter.html`)
 
@@ -70,6 +73,24 @@ Companion document: `COMPETITOR-SEO-ANALYSIS.md` (audit of the current top 3 pag
 - [x] Self-contained page with embedded fonts, canonical, OG/Twitter tags, zero third-party requests; added to `sitemap.xml`.
 - [x] Tested with generated WAV files: standard 18 WPM, slow 8 WPM, fast 35 WPM, Farnsworth spacing, noise, numbers, punctuation, "EEE"/"TTT"/"E T", drag & drop, non-audio file rejection and silent-file errors.
 - [x] Tested autoplay + typing sync: upload starts playback automatically, text/Morse are partially revealed mid-playback, pause freezes the reveal, seek jumps to that point, replay restarts from the beginning, and playback end shows the full decoded result.
+
+### Legal & policy pages
+
+- [x] `privacy-policy.html` — 13 sections: overview, who we are, information we collect (tools local, share links, hosting logs, GA4, AdSense, emails), how we use information, GDPR/UK legal bases, cookies/analytics/ads with Google Ads Settings and opt-out links, third parties, retention/international transfers, security, children, rights (GDPR + CPRA), changes, contact.
+- [x] `terms-and-conditions.html` — 14 sections: acceptance, service, acceptable use, accuracy/no professional advice, user content/share links, IP, third-party links/ads, disclaimers, limitation of liability, indemnification, governing law, changes, general provisions, contact.
+- [x] `disclaimer.html` — 11 sections: general disclaimer, translation accuracy, audio decoding/generation limitations, no professional/emergency advice, external links, advertising/monetisation disclosure, IP, no guarantees, liability, changes, contact.
+- [x] Each legal page has a unique title (≤ 60 chars) and meta description (120–160 chars), self-referencing canonical, OG/Twitter tags with live absolute image, one H1, visible breadcrumb, table of contents matched to H2 IDs, `WebPage` + `BreadcrumbList` JSON-LD, embedded fonts, hidden ad slot, footer links and mobile/desktop layout tested from 320px to 1440px.
+- [x] Legal links appear in the home footer (`footer-legal`), the audio converter footer and the legal page footers; all three pages are in `sitemap.xml` and `llms.txt`.
+- [x] Legal pages Lighthouse: Accessibility 100, Best Practices 100, SEO 100; substantial original copy (Privacy ~1,500 words, Terms ~1,200, Disclaimer ~900).
+
+### Analytics, ads and IndexNow (config-driven)
+
+- [x] `site-config.js` — placeholders for `ga4MeasurementId`, `adsensePublisherId`, `adsenseAutoAds` and six optional manual `adsenseSlots` (`homeTop`, `homeMid`, `homeBottom`, `converterTop`, `converterBottom`, `legalBottom`). Empty values keep everything off.
+- [x] `site-tracking.js` — validates IDs, injects GA4 `gtag.js` only with a valid `G-…` ID, exposes `window.morseTrack()`, injects AdSense Auto ads only with a valid `ca-pub-…` ID, mounts manual `<ins class="adsbygoogle">` units only for configured slot IDs and never breaks the tools if blocked.
+- [x] Ad containers are hidden (`hidden` attribute, no layout gap) until configured; ads are labelled "Advertisement"; page footers and legal copy disclose analytics/ads.
+- [x] **Waiting on your IDs:** GA4 Measurement ID (`G-…`), AdSense Publisher ID (`ca-pub-…`), optional ad unit slot IDs. Add them in `site-config.js` (and create `ads.txt` after AdSense approval) — full steps in `ADS-SETUP.md`.
+- [x] IndexNow: key file `3e28cd772b4dcbfd0620067dcab3b686.txt`, `scripts/indexnow.mjs` (reads all 5 sitemap URLs, supports dry-run), and GitHub Action `.github/workflows/indexnow.yml` (runs on relevant pushes to `main` + manual dispatch).
+- [x] Tracking/ads wiring tested with simulated IDs: GA4 config + custom event, AdSense script URL, only configured slots mounted with correct `data-ad-client`/`data-ad-slot`, no console errors.
 
 ### Keyword map (topical, systematic placement on the home page)
 
@@ -93,7 +114,7 @@ All 12 phrases are verified automatically by the SEO test suite (`all 12 target 
 
 The site is live on GitHub Pages at **https://text-to-morse-code.github.io/** (repository: `text-to-morse-code/text-to-morse-code.github.io`, branch `main` / root).
 
-- [x] `sitemap.xml` → `<loc>https://text-to-morse-code.github.io/</loc>`.
+- [x] `sitemap.xml` → 5 URLs (home, audio converter, privacy policy, terms & conditions, disclaimer), all with `https://text-to-morse-code.github.io/...`.
 - [x] `robots.txt` → `Sitemap: https://text-to-morse-code.github.io/sitemap.xml`.
 - [x] `index.html` `<head>` → `<link rel="canonical" href="https://text-to-morse-code.github.io/">` and `<meta property="og:url" content="https://text-to-morse-code.github.io/">`.
 - [x] `og:image` / `twitter:image` → `https://text-to-morse-code.github.io/og-image.png`.
@@ -106,7 +127,7 @@ The site is live on GitHub Pages at **https://text-to-morse-code.github.io/** (r
 
 1. The site is already deployed at `https://text-to-morse-code.github.io/` (HTTPS via GitHub Pages).
 2. Google Search Console → add **URL-prefix** property `https://text-to-morse-code.github.io/` (or a Domain property if you add a custom domain) → verify → **Sitemaps** → submit `https://text-to-morse-code.github.io/sitemap.xml` → **URL Inspection** → Request indexing for the homepage.
-3. Bing Webmaster Tools → add the site (or import from Search Console) → submit the sitemap. Optionally use IndexNow on updates.
+3. Bing Webmaster Tools → add the site (or import from Search Console) → submit the sitemap. IndexNow is configured (key file, `scripts/indexnow.mjs`, GitHub Action) and submits all 5 sitemap URLs on relevant pushes to `main`.
 4. PageSpeed Insights → confirm field/lab scores; Search Console → check the page is indexed (`site:text-to-morse-code.github.io`).
 5. Validate rich results: Google Rich Results Test / Schema Markup Validator for both `WebApplication` nodes, both `HowTo` nodes and `FAQPage`.
 6. Share the live URL with a debugger to refresh the OG card (Facebook Sharing Debugger, LinkedIn Post Inspector, X Card Validator).
@@ -116,13 +137,13 @@ The site is live on GitHub Pages at **https://text-to-morse-code.github.io/** (r
 - **Day 1:** Verify GSC + Bing for the live URL, submit sitemap, request indexing, validate schema and OG image.
 - **Day 2:** Create brand profiles and citations: GitHub repository/page link, X/Twitter, LinkedIn, Product Hunt "upcoming", 3–5 relevant free-tool directories.
 - **Day 3–4:** Earn genuine links: Product Hunt launch, Show HN post, helpful answers on relevant Reddit/Quora threads (follow each community's rules), a dev.to/Medium build write-up linking to the tool. **No bought links, PBNs, link exchanges or spam.**
-- **Day 5:** Pitch 3–5 relevant newsletters/site owners: "free text-to-Morse translator with audio, flash light and WAV export, no ads."
+- **Day 5:** Pitch 3–5 relevant newsletters/site owners: "free text-to-Morse translator with audio, flash light, WAV export and upload-to-text audio converter; no sign-up and files stay in the browser."
 - **Day 6–7:** Review Search Console queries/impressions/coverage; fix anything reported; update the guide/FAQ based on real queries; reshare once.
 
 ## 5. Realistic expectations
 
 - **No one can guarantee position #1 in one week** for a new domain on a competitive keyword like "text to morse code". The top 3 pages currently have established domain authority, backlinks and (in two cases) large tool ecosystems.
-- On-page SEO and content are now stronger than those three pages on the factors we control: keyword targeting, metadata length, single H1, FAQ depth (28 vs 8/0/0), topic coverage, schema, crawlable chart, audio converter, page weight/requests, privacy and accessibility.
+- On-page SEO and content are now stronger than those three pages on the factors we control: keyword targeting, metadata length, single H1, FAQ depth (30 vs 8/0/0 plus 8 on the audio page), topic coverage, schema, alternate names, crawlable chart, audio generator + audio converter, legal trust pages, page weight/requests, privacy and accessibility.
 - Ranking also depends on domain age/authority, backlinks, crawl timing and user engagement. Realistic SEO movement is typically 4–12+ weeks; long-tail queries can start ranking earlier.
 - **Google Ads is the only way to guarantee a top paid position immediately**; it does not replace organic ranking.
 - Never use purchased links, doorway pages or auto-generated spam — they risk a manual action that can undo all of this work.

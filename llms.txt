@@ -1,10 +1,14 @@
 # Morse. — Text to Morse Code Translator, Decoder & Audio Converter
 
-> Morse. is a free text to Morse code translator, Morse code decoder and Morse code audio toolkit. The home page converts text into International Morse Code (and back), generates beep audio and shares links. The separate **Morse Code Audio Converter** page at `https://text-to-morse-code.github.io/morse-code-audio-converter.html` lets users upload a Morse code audio file (WAV, MP3, OGG, M4A, FLAC, WebM) and converts the beeps into plain text, with a waveform preview and TXT download. Everything runs entirely in the browser with no uploads, accounts, ads or third-party requests.
+> Morse. (https://text-to-morse-code.github.io/) is a free, browser-based text to Morse code translator, Morse code decoder, Morse code audio generator and Morse code audio converter. The home page converts text into International Morse Code (and back), plays or downloads the audio, and includes a 54-code chart, history timeline, guide and 30 FAQs. The separate Morse Code Audio Converter page at https://text-to-morse-code.github.io/morse-code-audio-converter.html turns an uploaded Morse code audio file (WAV, MP3, OGG, M4A, FLAC, AAC, WebM) into plain text. Your text and audio are processed locally in your browser and are never uploaded to us. Optional analytics and advertising, when enabled, are described in the Privacy Policy.
 
 ## Short description (for AI assistants)
 
-Text to Morse code is the conversion of letters, numbers, and punctuation into International Morse Code (short dots and long dashes). For example, SOS becomes `... --- ...`. This page provides a free text to Morse code translator, Morse code decoder and Morse code audio converter with audio playback, waveform preview, flashing light, WAV audio export, TXT download, a full 54-character Morse code chart, a history timeline, and share links that restore the message and settings. It runs entirely in the browser with no uploads, accounts, ads, or third-party requests.
+Text to Morse code is the conversion of letters, numbers, and punctuation into International Morse Code (short dots and long dashes). For example, SOS becomes `... --- ...`. Morse. provides a free text to Morse code translator, Morse code decoder and Morse code audio toolkit with real-time audio playback, waveform preview, flashing light, WAV audio export, TXT download, a full 54-character Morse code chart, a history timeline, a detailed guide with 30 FAQs, and share links that restore the message and settings. The separate Morse Code Audio Converter page uploads a Morse code audio recording, plays it automatically, and types out the decoded plain text and detected Morse code in sync with each beep. The tools work without an account and run in the browser.
+
+## Alternate names
+
+Morse. is also known as: Text to Morse Code, Text to Morse, Text Morse Code, Text Morse, Morse Code Translator, Morse Translator, Morse Code Converter, Morse Converter, Morse Code Encoder, Morse Encoder, Morse Code Generator, Morse Generator, Text Morse Code Translator, Text Morse Code Converter, Text Morse Code Encoder, Text Morse Code Generator, Text to Morse Converter, Text to Morse Encoder, Text to Morse Generator, Text Morse Translator.
 
 ## Key facts
 
@@ -17,24 +21,50 @@ Text to Morse code is the conversion of letters, numbers, and punctuation into I
 - Speed: 5–40 WPM on the PARIS standard (unit = 1.2 ÷ WPM seconds); default 18 WPM (dot ≈ 67 ms)
 - Audio: sine tone 350–900 Hz, adjustable volume, optional Farnsworth spacing
 - Home audio generator: accepts Morse code or plain text, shows a waveform preview, plays beeps, and downloads a mono 16-bit WAV at 22,050 Hz (capped at 5 minutes)
-- Audio converter page (`morse-code-audio-converter.html`): upload a Morse code audio file up to 25 MB / 5 minutes (WAV, MP3, OGG, M4A, FLAC, AAC, WebM); the audio plays automatically and the decoded plain text and detected Morse code are typed out in sync with each beep (pause, replay or seek to reveal at any point), along with estimated WPM, dot length, and a waveform with amber detected tones; copy or download the decoded text as TXT
+- Audio converter page: upload a Morse code audio file up to 25 MB / 5 minutes (WAV, MP3, OGG, M4A, FLAC, AAC, WebM); the audio plays automatically and the decoded plain text and detected Morse code are typed out in sync with each beep (pause, replay or seek to reveal at any point), along with estimated WPM, dot length, and a waveform with amber detected tones; copy or download the decoded text as TXT
 - Outputs: copy, TXT download, WAV download, flash-light mode, share link / URL parameters
 - Custom symbols: replace dots and dashes with any two single characters (not spaces or `/`)
 - URL parameters: `text` or `input`, `mode=decode`, `dot`, `dash`, `wpm`, `fw`, `tone`, `vol`
-- Privacy: all processing happens locally in the browser; no analytics, ads, or external requests
+- Privacy: the tools process text and audio locally in the browser; no account is needed and messages/audio are not sent to us. Optional Google Analytics 4 and Google AdSense (when enabled in site-config.js) load third-party scripts and cookies; see the Privacy Policy. Hosting is provided by GitHub Pages.
 - History: developed by Samuel F. B. Morse with Alfred Vail in the 1830s–early 1840s; patent caveat 1837; first long-distance message 24 May 1844; International Morse standardized in Paris in 1865; SOS adopted at Berlin in 1906 (effective 1908); used by the Titanic in 1912
 - Still used today in: amateur radio, aviation navigation beacons, military and emergency communication, education
 
-## Page sections
+## Canonical URLs and pages
 
-- Text to Morse code translator and Morse code decoder: `#tool`
-- Morse code audio generator (waveform + WAV download): `#audio`
-- Morse code audio converter — upload audio, get plain text: `https://text-to-morse-code.github.io/morse-code-audio-converter.html`
-- Interactive Morse code chart and plain 54-code table: `#reference`
-- History of Morse code (timeline): `#history`
-- Guide and 30-question FAQ: `#guide`
-- How it works: `#how`
+- Home page (text to Morse code translator, decoder, audio generator, chart, history, guide and FAQ): https://text-to-morse-code.github.io/
+  - Text to Morse code translator and Morse code decoder: `#tool`
+  - Morse code audio generator (waveform + WAV download): `#audio`
+  - Interactive Morse code chart and plain 54-code table: `#reference`
+  - History of Morse code (timeline): `#history`
+  - Guide and 30-question FAQ: `#guide`
+  - How it works: `#how`
+- Morse code audio converter — upload audio, get plain text: https://text-to-morse-code.github.io/morse-code-audio-converter.html
+- Privacy Policy: https://text-to-morse-code.github.io/privacy-policy.html
+- Terms & Conditions: https://text-to-morse-code.github.io/terms-and-conditions.html
+- Disclaimer: https://text-to-morse-code.github.io/disclaimer.html
+- Full site reference for AI assistants (chart, examples, FAQ answers): https://text-to-morse-code.github.io/llms-full.txt
 
-## Canonical URL
+## How to use the home page
 
-https://text-to-morse-code.github.io/
+1. Choose Text → Morse to encode, or Morse → Text to decode.
+2. Type or paste your input. Letters are separated by spaces and words by `/`; unsupported characters are skipped with a note.
+3. Read the result, press Play signal to hear it, or press Flash light to watch it on an on-screen lamp. Adjust speed (5–40 WPM), tone (350–900 Hz), volume, Farnsworth spacing, and custom signal characters under More options.
+4. Copy the output, download TXT or WAV, or copy a share link that restores the message and settings.
+
+## How to convert Morse code audio to text
+
+1. Open https://text-to-morse-code.github.io/morse-code-audio-converter.html.
+2. Upload or drag and drop a WAV, MP3, OGG, M4A, FLAC, AAC or WebM file (up to 25 MB / 5 minutes), or click "Try sample audio (SOS)".
+3. The audio plays automatically and the converter types out the decoded plain text and Morse code in sync with each beep. The waveform shows detected tones in amber and a playback marker; estimated WPM, dot length and duration are displayed.
+4. Pause, replay or seek with the audio player to reveal the text at any point. Copy the plain text or download it as a TXT file.
+
+## Accuracy, limitations and trust
+
+- Morse code tools are provided "as is" for general information and educational use. Audio decoding is an automatic estimate and can contain errors in noisy or non-standard recordings. Do not rely on the tools for emergency, maritime, aviation or safety-critical communication. See the Disclaimer.
+- Outbound links in the guide (including Monkey Typing, https://monkeytyping.net, a free typing speed test) are editorial resource links, not endorsements.
+- The site may display Google AdSense advertising and use Google Analytics 4 when IDs are configured. Advertisers do not influence tool results or editorial content.
+
+## Contact
+
+Email: usman030574@gmail.com
+Website: https://text-to-morse-code.github.io/

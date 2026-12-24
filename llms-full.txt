@@ -1,0 +1,260 @@
+# Morse. — Full site reference for AI assistants
+
+Canonical URL: https://text-to-morse-code.github.io/
+Last updated: 2026-12-24
+Contact: usman030574@gmail.com
+Companion file: https://text-to-morse-code.github.io/llms.txt
+
+## Overview
+
+Morse. is a free, browser-based text to Morse code translator, Morse code decoder, Morse code audio generator and Morse code audio converter. It converts text into International Morse Code (ITU) and decodes Morse back into text, plays or flashes the signal, generates beep audio and WAV files, and offers a separate page that uploads a Morse code audio recording and converts it into plain text.
+
+The core tools run locally in the browser: messages, Morse code and audio files are not uploaded to the site owner. Optional Google Analytics 4 and Google AdSense, when enabled in site-config.js, load third-party scripts and cookies as described in the Privacy Policy.
+
+## Alternate names
+
+Text to Morse Code, Text to Morse, Text Morse Code, Text Morse, Morse Code Translator, Morse Translator, Morse Code Converter, Morse Converter, Morse Code Encoder, Morse Encoder, Morse Code Generator, Morse Generator, Text Morse Code Translator, Text Morse Code Converter, Text Morse Code Encoder, Text Morse Code Generator, Text to Morse Converter, Text to Morse Encoder, Text to Morse Generator, Text Morse Translator. Brand name: Morse.
+
+## Pages
+
+- Home: https://text-to-morse-code.github.io/
+  - Text to Morse code translator and Morse code decoder: #tool
+  - Morse code audio generator (waveform, playback, WAV download): #audio
+  - Morse code chart (54 interactive tiles + plain 27-row table): #reference
+  - History of Morse code (8-step timeline, 1832–today): #history
+  - Guide and 30-question FAQ: #guide
+  - How it works: #how
+- Morse Code Audio Converter (upload audio → plain text): https://text-to-morse-code.github.io/morse-code-audio-converter.html
+- Privacy Policy: https://text-to-morse-code.github.io/privacy-policy.html
+- Terms & Conditions: https://text-to-morse-code.github.io/terms-and-conditions.html
+- Disclaimer: https://text-to-morse-code.github.io/disclaimer.html
+
+## Key facts
+
+- Primary keyword: text to morse code
+- Secondary tool keyword: morse code audio converter
+- Standard: International Morse Code (ITU): 26 letters A–Z, 10 digits 0–9, 18 punctuation marks
+- Letter separator: space; word separator: slash (/)
+- Timing: dot = 1 unit, dash = 3 units; gaps between symbols, letters and words = 1, 3 and 7 units
+- Speed: 5–40 WPM on the PARIS standard; dot unit = 1.2 ÷ WPM seconds; default 18 WPM (dot ≈ 67 ms)
+- Audio tone: 350–900 Hz with adjustable volume and optional Farnsworth spacing
+- Home audio generator: Morse code or plain text → beep audio, waveform preview, mono 16-bit WAV at 22,050 Hz, capped at 5 minutes
+- Audio converter: upload WAV, MP3, OGG, M4A, FLAC, AAC or WebM (max 25 MB / 5 minutes); audio autoplays; decoded text and Morse code are typed in sync with each beep; waveform highlights detected tones in amber; shows estimated WPM, dot length and duration; copy or download TXT
+- Custom signal characters: any two single characters other than space or /
+- URL parameters: text or input, mode=decode, dot, dash, wpm, fw, tone, vol
+- Free, no account required
+- History: Samuel F. B. Morse with Alfred Vail, 1830s–early 1840s; patent caveat 1837; first long-distance message 24 May 1844 ("What hath God wrought"); International Morse standardized in Paris in 1865; SOS adopted in Berlin in 1906 (effective 1908); Titanic used SOS in 1912
+- Modern uses: amateur radio, aviation navigation beacons, military and emergency communication, education
+
+## International Morse Code chart
+
+Character  Code
+
+A  .-
+B  -...
+C  -.-.
+D  -..
+E  .
+F  ..-.
+G  --.
+H  ....
+I  ..
+J  .---
+K  -.-
+L  .-..
+M  --
+N  -.
+O  ---
+P  .--.
+Q  --.-
+R  .-.
+S  ...
+T  -
+U  ..-
+V  ...-
+W  .--
+X  -..-
+Y  -.--
+Z  --..
+0  -----
+1  .----
+2  ..---
+3  ...--
+4  ....-
+5  .....
+6  -....
+7  --...
+8  ---..
+9  ----.
+.  .-.-.-
+,  --..--
+?  ..--..
+!  -.-.--
+'  .----.
+"  .-..-.
+:  ---...
+;  -.-.-.
+-  -....-
+_  ..--.-
+(  -.--.
+)  -.--.-
+/  -..-.
+&  .-...
++  .-.-.
+=  -...-
+$  ...-..-
+@  .--.-.
+
+## Popular examples
+
+SOS  →  ... --- ...
+HELLO WORLD  →  .... . .-.. .-.. --- / .-- --- .-. .-.. -..
+I LOVE YOU  →  .. / .-.. --- ...- . / -.-- --- ..-
+HELP  →  .... . .-.. .--.
+YES  →  -.-- . ...
+NO  →  -. ---
+HAPPY BIRTHDAY  →  .... .- .--. .--. -.-- / -... .. .-. - .... -.. .- -.--
+73  →  --... ...--
+
+## How to convert text to Morse code
+
+1. Choose a direction: Text → Morse to encode, or Morse → Text to decode.
+2. Type or paste your input. Letters are separated by spaces and words by a slash (/). Unsupported characters are skipped and listed in a note.
+3. Read the result, press Play signal to hear it, or press Flash light to watch it on an on-screen lamp. Adjust speed, tone, volume, Farnsworth spacing and signal characters in the controls / More options.
+4. Copy the output, download TXT or WAV, or copy a share link that restores your message and settings.
+
+## How to convert Morse code audio to text
+
+1. Open https://text-to-morse-code.github.io/morse-code-audio-converter.html.
+2. Upload or drag and drop a WAV, MP3, OGG, M4A, FLAC, AAC or WebM file (up to 25 MB / 5 minutes), or click "Try sample audio (SOS)".
+3. The audio plays automatically and the decoded plain text and Morse code are typed out in sync with each beep. The waveform shows detected tones in amber with a playback marker, alongside estimated WPM, dot length and duration.
+4. Pause, replay or seek with the audio player to reveal the text at any point. Copy the plain text or download it as a TXT file.
+
+## Frequently asked questions (30)
+
+### 1. How do I convert text to Morse code?
+
+Type or paste your text into the translator at the top of this page. It instantly turns every supported character into dots and dashes. You can then copy the Morse code, download it as a TXT or WAV file, or press Play signal to listen to it.
+
+### 2. How do I use the Morse code decoder to translate Morse code?
+
+Switch the translator to Morse → Text mode and type or paste the Morse code you want to translate. Separate letters with a space and words with a slash (/). The decoded text appears instantly; unknown sequences are shown as question marks and listed in a note.
+
+### 3. Is this text to Morse code translator free?
+
+Yes. The translator is completely free, requires no sign-up, and runs entirely in your browser. Your message is never uploaded to a server.
+
+### 4. What's Morse code for SOS?
+
+SOS in Morse code is ... --- ... — three dots, three dashes, and three dots. Whether it is written SOS, S.O.S., or searched as “SOS en code morse” (French) or “SOS en código morse” (Spanish), the signal is the same worldwide. It is the international distress signal and is still recognized in maritime and emergency radio.
+
+### 5. Is Morse code case-sensitive?
+
+No. International Morse Code does not distinguish between uppercase and lowercase letters. This translator uppercases your text before converting it, so hello and HELLO produce the same Morse code. Accented Latin letters such as é and ü are treated as their base letters E and U.
+
+### 6. How are words separated in Morse code?
+
+Within a word, letters are separated by a space. Between words, this translator inserts a slash (/), which is the common text convention. In audio, a word gap lasts seven dot units, compared with three units between letters.
+
+### 7. What characters does the translator support?
+
+It supports A–Z, 0–9, and 18 punctuation marks, including periods, commas, question marks, apostrophes, slashes, parentheses, and currency symbols. Emojis and other unsupported characters are skipped, and a small note tells you which ones were ignored.
+
+### 8. Can I hear my Morse code played aloud?
+
+Yes. Click Play signal to hear your message as real Morse code audio. You can adjust the speed from 5 to 40 WPM, the tone from 350 to 900 Hz, and the volume, and the active dot or dash lights up in time with the sound.
+
+### 9. How fast is Morse code audio, and what is WPM?
+
+Speed is measured in words per minute (WPM) using the PARIS standard. One dot unit lasts 1.2 ÷ WPM seconds, so at 20 WPM a dot is 60 ms and a dash is 180 ms; the default 18 WPM gives a dot of about 67 ms. You can set the character speed anywhere from 5 to 40 WPM.
+
+### 10. What is Farnsworth timing?
+
+Farnsworth timing keeps Morse characters at a chosen character speed but stretches the gaps between letters and words so the overall message is slower. For example, with character speed at 30 WPM and Farnsworth speed at 15 WPM, each character is sent at 30 WPM while the message as a whole plays at 15 WPM. Adjust it under More options → Farnsworth spacing.
+
+### 11. What is the Flash light mode?
+
+Flash light plays your Morse code as a flashing on-screen lamp instead of relying on sound alone. It pulses in time with each dot and dash and includes a stop button. Skip this mode if you are sensitive to flashing lights.
+
+### 12. How do I download my Morse code as audio or text?
+
+Use the WAV button to download the audio as a mono WAV file using your current speed, tone, volume, and spacing settings. Use the TXT button to download the text output, or the Share button to copy a link that reopens the translator with your message and settings. WAV export is capped at five minutes.
+
+### 13. How do I share my Morse code message?
+
+Click the Share button to copy a link containing your text or Morse code, translation direction, custom signal characters, and audio settings. Anyone who opens the link sees the translator already filled in. The page also accepts ?text= or ?input=, ?dot=, ?dash=, ?wpm=, ?fw=, ?tone=, ?vol=, and ?mode=decode parameters.
+
+### 14. Can I use custom dot and dash symbols?
+
+Yes. Open More options and enter any two single characters under Signal characters. They cannot be spaces or the slash used between words. Your custom symbols are used in the output, copied text, TXT downloads, and shared links; the codebook still shows the standard dots and dashes for reference.
+
+### 15. Does the translator work with non-English alphabets?
+
+This version focuses on International Morse Code for the Latin alphabet, with accented letters folded to their base letters. Extensions exist for Cyrillic, Arabic, Hebrew, Greek, and other scripts, but those characters are skipped here with a note.
+
+### 16. What is the difference between International and American Morse code?
+
+International Morse Code is the ITU standard used for radio and global communication and is what this translator uses. American Morse Code was used on landline telegraphs in North America and differs in spacing and several character patterns. The two are not interchangeable.
+
+### 17. Is Morse code still used today?
+
+Yes. Although commercial telegraphy has largely disappeared, Morse code is still used in amateur radio, aviation navigation beacons, maritime and military signaling, and emergency communications. It also remains a popular way to learn about radio history and digital communication.
+
+### 18. Is my text private, and can I use the tool offline?
+
+Your message stays in your browser and is never sent to our servers. The translator is a single HTML page with embedded fonts that runs locally with no account or upload, so it even works offline from a saved copy. Optional analytics and advertising, if enabled, may load third-party scripts as described in our Privacy Policy.
+
+### 19. Who invented Morse code?
+
+Morse code was developed by American inventor Samuel F. B. Morse with his colleague Alfred Vail in the 1830s and early 1840s, building on earlier electromagnet research by Joseph Henry. Morse filed his telegraph patent caveat in 1837, and the first official long-distance message was sent in 1844.
+
+### 20. When was Morse code invented?
+
+Samuel Morse conceived the electric telegraph in 1832 and filed his patent caveat in 1837. The dot-and-dash code was refined with Alfred Vail by 1838, and International Morse Code was standardized at the Paris International Telegraph Convention in 1865.
+
+### 21. How do I convert Morse code to audio?
+
+Open the Morse Code Audio Generator section, paste or type Morse code using dots and dashes (spaces between letters, / between words), or switch to Plain text mode. Press Play audio to hear it as beeps, adjust speed, tone and volume, and press Download WAV to save the result. To turn an audio recording into text instead, use the Morse Code Audio Converter page.
+
+### 22. Can I download Morse code audio as a WAV file?
+
+Yes. The Morse code audio generator exports a mono 16-bit WAV file at 22,050 Hz using your chosen speed, tone and volume. WAV export is capped at five minutes; shorten the message or raise the speed if your audio is longer.
+
+### 23. Where can I find a Morse code chart?
+
+The Morse code chart in the Codebook section lists all 26 letters, 10 digits, and 18 punctuation marks, and you can tap any tile to add it to the translator. The guide also includes a plain 27-row Morse code chart table that you can scan, copy, or print.
+
+### 24. What is Morse code for numbers?
+
+Every Morse code number is five symbols long: 0 is -----, 1 is .----, 2 is ..---, 3 is ...--, 4 is ....-, 5 is ....., 6 is -...., 7 is --..., 8 is ---.., and 9 is ----. The pattern counts up from 1 to 5 and back down from 6 to 0.
+
+### 25. What are the Morse code ABCs?
+
+The Morse code ABCs are the 26 letters of the Latin alphabet, each with its own dot-and-dash pattern: A .-, B -..., C -.-., D -.., E ., F ..-., G --., H ...., I .., J .---, K -.-, L .-.., M --, N -., O ---, P .--., Q --.-, R .-., S ..., T -, U ..-, V ...-, W .--, X -..-, Y -.--, and Z --... Common letters have the shortest codes: E is one dot and T is one dash.
+
+### 26. How do I translate Morse code?
+
+To translate Morse code, choose the direction you need: Text → Morse encodes words into dots and dashes, while Morse → Text decodes dots and dashes back into letters. Letters are separated by spaces and words by a slash (/); the translator updates live as you type and can also play the result as audio.
+
+### 27. What Morse code tools are on this page?
+
+This page includes a text to Morse code translator, a Morse code decoder, a Morse code audio generator with WAV download, a flashing light mode, an interactive Morse code chart, a history timeline, and a detailed guide with FAQs — all free and running entirely in your browser. There is also a separate Morse Code Audio Converter page that turns uploaded Morse code audio into plain text.
+
+### 28. What does Morse code sound like?
+
+Morse code sounds like a rhythm of short and long beeps: a dot is a short tone, a dash lasts three times as long, and silent gaps of one, three, and seven units separate symbols, letters, and words. You can change the pitch from 350 to 900 Hz and the speed from 5 to 40 WPM in either audio tool.
+
+### 29. How do I convert Morse code audio to text?
+
+Open the Morse Code Audio Converter page and upload your audio file (WAV, MP3, OGG, M4A, FLAC or WebM, up to 25 MB). The converter detects the beeps, dots, dashes and gaps, and shows the decoded plain text instantly; you can copy it or download it as a TXT file.
+
+### 30. What is the difference between the Morse code audio converter and audio generator?
+
+The Morse code audio converter turns an uploaded Morse code audio recording into plain text (audio → text). The Morse code audio generator on this page works the other way: it turns written Morse code or plain text into beep audio that you can play and download as a WAV file (text → audio).
+
+## Privacy, terms and disclaimer summary
+
+- Privacy: messages, Morse code and audio are processed locally in the browser and are not uploaded to the site owner. No account is required. Hosting is on GitHub Pages, which may keep standard server logs. If enabled, Google Analytics 4 and Google AdSense use cookies and third-party scripts; visitors can manage cookies in their browser and opt out of personalised ads via Google Ads Settings. See https://text-to-morse-code.github.io/privacy-policy.html.
+- Terms: free tools provided "as is"; acceptable use; no professional or emergency advice; intellectual property; third-party links; disclaimers and limitation of liability; governed by the laws of Pakistan. See https://text-to-morse-code.github.io/terms-and-conditions.html.
+- Disclaimer: Morse translations and decoded audio are automatic estimates and may contain errors; tools are for general information and education only and must not be used for emergency, maritime, aviation or safety-critical communication. External links (including Monkey Typing at https://monkeytyping.net, a free typing speed test) are resources, not endorsements. See https://text-to-morse-code.github.io/disclaimer.html.
+- Contact: usman030574@gmail.com

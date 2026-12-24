@@ -417,7 +417,15 @@
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
       .acx-decoded.is-typing::after, .acx-morse-line code.is-typing::after { animation: none !important; opacity: 1 !important; }
     }
+
+    /* Advertising slots — hidden until AdSense IDs are set in site-config.js */
+    .ad-slot { max-width: 970px; margin: clamp(18px, 2.6vw, 32px) auto 0; text-align: center; }
+    .ad-slot.is-live { min-height: 90px; padding-top: 4px; }
+    .ad-slot.is-live::before { content: "Advertisement"; display: block; margin-bottom: 6px; font-family: var(--mono); font-size: .58rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); opacity: .72; }
+    .ad-slot .adsbygoogle { min-height: 90px; }
   </style>
+  <script src="site-config.js"></script>
+  <script src="site-tracking.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#converter">Skip to the audio converter</a>
@@ -565,6 +573,11 @@
       </div>
     </section>
 
+    <!-- Ad slot: after the upload tool -->
+    <div class="container">
+      <div class="ad-slot" data-ad-slot="converterTop" aria-label="Advertisement" hidden></div>
+    </div>
+
     <section class="content-section" id="how-to" aria-labelledby="howto-title">
       <div class="container">
         <div class="section-head">
@@ -653,6 +666,11 @@
         </div>
       </div>
     </section>
+
+    <!-- Ad slot: after the FAQ -->
+    <div class="container">
+      <div class="ad-slot" data-ad-slot="converterBottom" aria-label="Advertisement" hidden></div>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -668,6 +686,9 @@
         <a href="index.html#reference">Morse Code Chart</a>
         <a href="index.html#history">History</a>
         <a href="index.html#guide">Guide &amp; FAQ</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+        <a href="disclaimer.html">Disclaimer</a>
       </nav>
       <p class="footer-note">Upload Morse audio, get plain text — all in your browser.</p>
     </div>
