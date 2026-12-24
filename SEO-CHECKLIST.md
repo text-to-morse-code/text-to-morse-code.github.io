@@ -59,8 +59,9 @@ Companion document: `COMPETITOR-SEO-ANALYSIS.md` (audit of the current top 3 pag
 - [x] Clean URL structure: every subpage is a directory `index.html` with a self-referencing trailing-slash canonical; internal links use relative clean URLs; header/footer logo always loads `/`; old root `.html` URLs are lightweight redirect stubs (`noindex`, canonical + meta refresh + JS preserving query/hash); `/index.html` is normalised to `/` client-side.
 - [x] `llms.txt` — rewritten AI reference with description, alternate names, key facts, all page URLs, how-to steps, limitations, contact and link to `llms-full.txt`.
 - [x] `llms-full.txt` — complete plain-text reference: overview, chart (all 54 codes), 8 examples, 30 FAQ answers, About section, how-to steps and policy summary.
-- [x] Google Search Console verification meta tag (`google-site-verification: SHiXDtI53SYYm8fTX3sc0krsWfOMtBkuvkVCVTslmsc`) in the `<head>` of all 6 pages; Google Tag Manager (`GTM-55L2NL8Z`) script + noscript fallback on all 6 pages.
-- [x] Automated tests on this machine: **84 home functional + 89 feature + 41 audio-generator + 45 home SEO/visual + 40 audio-converter page + 17 audio-converter SEO/visual + 74 site-extras (clean URLs, redirect stubs, About + legal pages, alternate names, llms, IndexNow, GTM/GA4/GSC/ads wiring) checks — all passing.**
+- [x] Google Search Console verification meta tag (`google-site-verification: SHiXDtI53SYYm8fTX3sc0krsWfOMtBkuvkVCVTslmsc`) in the `<head>` of all 6 pages.
+- [x] Single Google Analytics implementation only: GA4 `gtag.js` (`G-6T2DVHLLBP`). GTM/`gtm.js` removed everywhere to avoid duplicate pageviews.
+- [x] Automated tests on this machine: **84 home functional + 89 feature + 41 audio-generator + 45 home SEO/visual + 40 audio-converter page + 17 audio-converter SEO/visual + 74 site-extras (clean URLs, redirect stubs, About + legal pages, alternate names, llms, IndexNow, single-GA4/GSC/ads wiring) checks — all passing.**
 
 ### Morse Code Audio Converter page (`morse-code-audio-converter/`)
 
@@ -89,10 +90,10 @@ Companion document: `COMPETITOR-SEO-ANALYSIS.md` (audit of the current top 3 pag
 
 ### Analytics, ads and IndexNow (config-driven)
 
-- [x] `site-config.js` — **GA4 measurement ID `G-6T2DVHLLBP` and GTM container `GTM-55L2NL8Z` are set**; `adsensePublisherId` is still empty (waiting on AdSense approval); `adsenseAutoAds` and six optional manual `adsenseSlots` (`homeTop`, `homeMid`, `homeBottom`, `converterTop`, `converterBottom`, `legalBottom`); `forceTracking: false` keeps localhost/127.0.0.1/file:// previews out of analytics.
-- [x] `site-tracking.js` — validates IDs, skips all tracking on local previews unless `forceTracking: true`, loads Google Tag Manager (`gtm.js?id=GTM-55L2NL8Z` with `gtm.start`/`gtm.js` dataLayer push), injects GA4 `gtag.js` only with a valid `G-…` ID, exposes `window.morseTrack()`, injects AdSense Auto ads only with a valid `ca-pub-…` ID, mounts manual `<ins class="adsbygoogle">` units only for configured slot IDs and never breaks the tools if blocked. Privacy Policy and About page disclose GTM, GA4 and optional AdSense.
+- [x] `site-config.js` — **GA4 measurement ID `G-6T2DVHLLBP` is set (single GA source, no GTM)**; `adsensePublisherId` is still empty (waiting on AdSense approval); `adsenseAutoAds` and six optional manual `adsenseSlots` (`homeTop`, `homeMid`, `homeBottom`, `converterTop`, `converterBottom`, `legalBottom`); `forceTracking: false` keeps localhost/127.0.0.1/file:// previews out of analytics.
+- [x] `site-tracking.js` — validates IDs, skips all tracking on local previews unless `forceTracking: true`, injects only GA4 `gtag.js` with a valid `G-…` ID (no Google Tag Manager / `gtm.js`), exposes `window.morseTrack()`, injects AdSense Auto ads only with a valid `ca-pub-…` ID, mounts manual `<ins class="adsbygoogle">` units only for configured slot IDs and never breaks the tools if blocked. Privacy Policy and About page disclose GA4 and optional AdSense.
 - [x] Ad containers are hidden (`hidden` attribute, no layout gap) until configured; ads are labelled "Advertisement"; page footers and legal copy disclose analytics/ads.
-- [x] **GTM + GA4 configured:** GTM `GTM-55L2NL8Z` and GA4 `G-6T2DVHLLBP` (live on the production domain; localhost/file:// skipped).
+- [x] **GA4 configured:** `G-6T2DVHLLBP` (live on the production domain; localhost/file:// skipped); GTM not loaded.
 - [x] **GSC verification:** meta tag `SHiXDtI53SYYm8fTX3sc0krsWfOMtBkuvkVCVTslmsc` on all pages.
 - [x] **Still waiting on AdSense:** Publisher ID (`ca-pub-…`) and optional ad unit slot IDs. Add them in `site-config.js` (and create `ads.txt` after AdSense approval) — full steps in `ADS-SETUP.md`.
 - [x] IndexNow: key file `3e28cd772b4dcbfd0620067dcab3b686.txt`, `scripts/indexnow.mjs` (reads all 6 clean sitemap URLs, supports dry-run), and GitHub Action `.github/workflows/indexnow.yml` (runs on relevant pushes to `main` + manual dispatch).

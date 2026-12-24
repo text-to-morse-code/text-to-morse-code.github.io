@@ -1,6 +1,6 @@
 # Analytics, Ads and IndexNow setup
 
-Everything is wired and waiting for your real IDs. **No third-party script loads while its ID is empty**, so the site stays fast and the automated tests keep passing until you add IDs.
+GA4 (`G-6T2DVHLLBP`) is live as the single Google Analytics tag. AdSense turns on when you add your publisher ID; IndexNow is already active. Local previews never send analytics or ad hits.
 
 ## 1. Google Analytics 4 (GA4) — configured
 
@@ -18,14 +18,9 @@ forceTracking: false,
 
 Optional event tracking is available through `window.morseTrack(name, params)` in `site-tracking.js` if you want to add custom conversion events later.
 
-## 1b. Google Tag Manager (configured)
+## 1b. Google Tag Manager — not used
 
-GTM container **`GTM-55L2NL8Z`** is configured in `site-config.js` (`gtmContainerId`) and loaded by `site-tracking.js` on the production domain only:
-
-- `site-tracking.js` pushes `{ 'gtm.start': Date.now(), event: 'gtm.js' }` to `dataLayer` and injects `https://www.googletagmanager.com/gtm.js?id=GTM-55L2NL8Z`.
-- Every page also has the standard GTM `<noscript>` iframe (`ns.html?id=GTM-55L2NL8Z`) right after `<body>`.
-- **Avoid double pageviews:** this site loads GA4 directly with `G-6T2DVHLLBP`. If you also add a Google Analytics 4 tag for the same measurement ID inside the GTM container, each page view can be counted twice. Use GTM for other tags (or remove the direct GA4 ID from `site-config.js` if you prefer to load GA4 only through GTM).
-- Local previews skip GTM along with GA4/AdSense unless `forceTracking: true`.
+This site intentionally uses **one Google Analytics implementation only**: GA4 via `gtag.js` (`G-6T2DVHLLBP`). The GTM container (`GTM-55L2NL8Z`) was removed from all pages and from `site-config.js` so page views are not counted twice and no `gtm.js` request is made. If you later decide to load GA4 through GTM instead, remove `ga4MeasurementId` from `site-config.js` and load only one GA4 source.
 
 ## 1c. Google Search Console verification
 
@@ -84,7 +79,7 @@ adsenseAutoAds: true, // Auto ads: AdSense places ads automatically
    It will be served at `https://text-to-morse-code.github.io/ads.txt`. Verify it in AdSense → **Sites → ads.txt** after deploying.
 
 7. **Consent (EEA, UK and Switzerland):** Google requires a certified Consent Management Platform (CMP) for ads in these regions. Enable a Google-certified CMP (for example, the consent message under AdSense → **Privacy & messaging**) before serving personalised ads there. The Privacy Policy already explains analytics/ad cookies, Google Ads Settings opt-out and consent withdrawal.
-8. Verify with Chrome DevTools → Network: `gtm.js?id=GTM-55L2NL8Z` and `gtag/js?id=G-6T2DVHLLBP` load on production; `adsbygoogle.js?client=ca-pub-...` loads only after the AdSense ID is filled in. Ad blockers may hide ad slots, which is expected and does not break the tools.
+8. Verify with Chrome DevTools → Network: `gtag/js?id=G-6T2DVHLLBP` loads on production (the only Google tag; no `gtm.js`); `adsbygoogle.js?client=ca-pub-...` loads only after the AdSense ID is filled in. Ad blockers may hide ad slots, which is expected and does not break the tools.
 
 ## 3. IndexNow (instant indexing for Bing, Yandex, Seznam, Naver…)
 

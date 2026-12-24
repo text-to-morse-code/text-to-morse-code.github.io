@@ -1,6 +1,6 @@
 # Morse. — Text to Morse Code Translator, Decoder & Audio Converter
 
-> Morse. (https://text-to-morse-code.github.io/) is a free, browser-based text to Morse code translator, Morse code decoder, Morse code audio generator and Morse code audio converter. The home page converts text into International Morse Code (and back), plays or downloads the audio, and includes a 54-code chart, history timeline, guide and 30 FAQs. The separate Morse Code Audio Converter page at https://text-to-morse-code.github.io/morse-code-audio-converter/ turns an uploaded Morse code audio file (WAV, MP3, OGG, M4A, FLAC, AAC, WebM) into plain text. Your text and audio are processed locally in your browser and are never uploaded to us. Google Tag Manager and Google Analytics 4 are used to measure aggregate traffic, and optional advertising is described in the Privacy Policy.
+> Morse. (https://text-to-morse-code.github.io/) is a free, browser-based text to Morse code translator, Morse code decoder, Morse code audio generator and Morse code audio converter. The home page converts text into International Morse Code (and back), plays or downloads the audio, and includes a 54-code chart, history timeline, guide and 30 FAQs. The separate Morse Code Audio Converter page at https://text-to-morse-code.github.io/morse-code-audio-converter/ turns an uploaded Morse code audio file (WAV, MP3, OGG, M4A, FLAC, AAC, WebM) into plain text. Your text and audio are processed locally in your browser and are never uploaded to us. Google Analytics 4 (G-6T2DVHLLBP) is used to measure aggregate traffic, and optional advertising is described in the Privacy Policy.
 
 ## Short description (for AI assistants)
 
@@ -25,7 +25,7 @@ Morse. is also known as: Text to Morse Code, Text to Morse, Text Morse Code, Tex
 - Outputs: copy, TXT download, WAV download, flash-light mode, share link / URL parameters
 - Custom symbols: replace dots and dashes with any two single characters (not spaces or `/`)
 - URL parameters: `text` or `input`, `mode=decode`, `dot`, `dash`, `wpm`, `fw`, `tone`, `vol`
-- Privacy: the tools process text and audio locally in the browser; no account is needed and messages/audio are not sent to us. Google Tag Manager (GTM-55L2NL8Z) and Google Analytics 4 (G-6T2DVHLLBP) measure aggregate traffic; Google AdSense advertising may be enabled when configured in site-config.js. See the Privacy Policy. Hosting is provided by GitHub Pages.
+- Privacy: the tools process text and audio locally in the browser; no account is needed and messages/audio are not sent to us. Google Analytics 4 (G-6T2DVHLLBP) measures aggregate traffic; Google AdSense advertising may be enabled when configured in site-config.js. See the Privacy Policy. Hosting is provided by GitHub Pages.
 - About: Morse. is an independent project built and maintained by Engr. Usman; it is free, browser-based and supported by optional advertising.
 - History: developed by Samuel F. B. Morse with Alfred Vail in the 1830s–early 1840s; patent caveat 1837; first long-distance message 24 May 1844; International Morse standardized in Paris in 1865; SOS adopted at Berlin in 1906 (effective 1908); used by the Titanic in 1912
 - Still used today in: amateur radio, aviation navigation beacons, military and emergency communication, education
@@ -64,7 +64,7 @@ Morse. is also known as: Text to Morse Code, Text to Morse, Text Morse Code, Tex
 
 - Morse code tools are provided "as is" for general information and educational use. Audio decoding is an automatic estimate and can contain errors in noisy or non-standard recordings. Do not rely on the tools for emergency, maritime, aviation or safety-critical communication. See the Disclaimer.
 - Outbound links in the guide (including Monkey Typing, https://monkeytyping.net, a free typing speed test) are editorial resource links, not endorsements.
-- The site uses Google Tag Manager (GTM-55L2NL8Z) and Google Analytics 4 (G-6T2DVHLLBP) and may display Google AdSense advertising when configured. Advertisers do not influence tool results or editorial content.
+- The site uses Google Analytics 4 (G-6T2DVHLLBP) and may display Google AdSense advertising when configured. Advertisers do not influence tool results or editorial content.
 
 ## Contact
 

@@ -12,10 +12,6 @@ window.MORSE_CONFIG = {
      Find it in GA4 → Admin → Data streams → your web stream. */
   ga4MeasurementId: "G-6T2DVHLLBP",
 
-  /* Google Tag Manager container ID, e.g. "GTM-XXXXXXX".
-     Set to "" to disable GTM (GTM handles its own noscript fallback in pages). */
-  gtmContainerId: "GTM-55L2NL8Z",
-
   /* Local previews (localhost, 127.0.0.1, file://) never send analytics or
      ad requests unless this is true. Leave false in production. */
   forceTracking: false,
