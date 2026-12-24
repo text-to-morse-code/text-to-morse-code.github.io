@@ -33,6 +33,6 @@ Text to Morse code is the conversion of letters, numbers, and punctuation into I
 - Guide and 28-question FAQ: `#guide`
 - How it works: `#how`
 
-## Contact / canonical
+## Canonical URL
 
-Replace `YOUR-DOMAIN.com` after launch: `https://YOUR-DOMAIN.com/`
+https://text-to-morse-code.github.io/

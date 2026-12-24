@@ -2,7 +2,7 @@
 
 A free, single-page Morse code website built with plain HTML, CSS and JavaScript. No frameworks, no build step, no ads, no trackers and no third-party requests.
 
-**Live demo:** enable GitHub Pages for this repository (Settings → Pages → Deploy from branch `main` / root) or open `index.html` directly in a browser.
+**Live site:** https://text-to-morse-code.github.io/ (GitHub Pages, branch `main` / root). You can also open `index.html` directly in a browser.
 
 ## Tools on the home page
 
@@ -30,9 +30,11 @@ A free, single-page Morse code website built with plain HTML, CSS and JavaScript
 
 Open `index.html` in any modern browser. Everything (including fonts) is embedded, so it works offline.
 
-## Before going live
+## Live SEO setup
 
-Replace `YOUR-DOMAIN.com` in `sitemap.xml` and `robots.txt`, add the canonical URL and `og:url` to `index.html`, and make the `og:image` / `twitter:image` URLs absolute. See `SEO-CHECKLIST.md` for the full launch steps.
+- Canonical URL: `https://text-to-morse-code.github.io/`
+- `og:url`, `og:image`, `twitter:image`, `sitemap.xml`, `robots.txt` and JSON-LD URLs are already set to the live GitHub Pages URL.
+- Next: submit `https://text-to-morse-code.github.io/sitemap.xml` in Google Search Console and Bing Webmaster Tools, then follow the 7-day plan in `SEO-CHECKLIST.md`.
 
 ## Keywords covered
 

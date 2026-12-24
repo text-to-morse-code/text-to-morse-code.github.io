@@ -153,7 +153,7 @@ These are feature/path-authority gaps, not on-page SEO gaps. They are listed hon
 
 ## 6. Action plan to convert on-page superiority into rankings
 
-1. **Put the page on a real domain over HTTPS** and replace `YOUR-DOMAIN.com` in `sitemap.xml`; add `rel="canonical"`, `og:url`, and make `og:image` absolute (`https://YOUR-DOMAIN.com/og-image.png`).
+1. **Live URL is ready:** `https://text-to-morse-code.github.io/` (GitHub Pages). Canonical, `og:url`, absolute `og:image`, `sitemap.xml`, `robots.txt` and JSON-LD URLs are already set to this domain.
 2. **Google Search Console + Bing Webmaster Tools:** verify, submit the sitemap, run URL Inspection → Request indexing.
 3. **Earn 5–10 genuine links in week one:** Product Hunt launch, Show HN, relevant Reddit/Quora answers (value first, follow rules), dev.to/Medium build post, 3–5 niche tool directories/newsletters. No bought links, PBNs or spam.
 4. **Publish supporting content** around long-tail queries ("morse code translator with sound", "SOS in morse code", "morse code chart", "morse code decoder") if the site grows beyond one page; link them back to the tool.

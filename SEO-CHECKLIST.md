@@ -50,7 +50,7 @@ Companion document: `COMPETITOR-SEO-ANALYSIS.md` (audit of the current top 3 pag
 - [x] `robots.txt` (allows crawling).
 - [x] `sitemap.xml` template (one URL).
 - [x] `llms.txt` — short AI-assistant description, key facts, page sections and history summary for AI crawlers/answer engines.
-- [x] Automated tests on this machine: **84 functional checks, 89 feature checks, 41 audio-converter checks, 42 SEO/visual checks — all passing.**
+- [x] Automated tests on this machine: **84 functional checks, 89 feature checks, 41 audio-converter checks, 43 SEO/visual checks — all passing.**
 
 ### Keyword map (topical, systematic placement on the home page)
 
@@ -70,32 +70,31 @@ Companion document: `COMPETITOR-SEO-ANALYSIS.md` (audit of the current top 3 pag
 
 All 12 phrases are verified automatically by the SEO test suite (`all 12 target keywords appear naturally in page content`).
 
-## 2. Domain-dependent items (do these at launch)
+## 2. Live domain setup — DONE
 
-Replace `YOUR-DOMAIN.com` with your real HTTPS domain:
+The site is live on GitHub Pages at **https://text-to-morse-code.github.io/** (repository: `text-to-morse-code/text-to-morse-code.github.io`, branch `main` / root).
 
-1. `sitemap.xml` → `<loc>`.
-2. `robots.txt` → uncomment the `Sitemap:` line and update the domain.
-3. `index.html` `<head>` → add:
-   ```html
-   <link rel="canonical" href="https://YOUR-DOMAIN.com/">
-   <meta property="og:url" content="https://YOUR-DOMAIN.com/">
-   ```
-   and change both `og:image` / `twitter:image` values from `og-image.png` to `https://YOUR-DOMAIN.com/og-image.png`.
-4. Optional: add a `BreadcrumbList` schema (`Home` → `Text to Morse Code Translator`) once the live URL exists.
+- [x] `sitemap.xml` → `<loc>https://text-to-morse-code.github.io/</loc>`.
+- [x] `robots.txt` → `Sitemap: https://text-to-morse-code.github.io/sitemap.xml`.
+- [x] `index.html` `<head>` → `<link rel="canonical" href="https://text-to-morse-code.github.io/">` and `<meta property="og:url" content="https://text-to-morse-code.github.io/">`.
+- [x] `og:image` / `twitter:image` → `https://text-to-morse-code.github.io/og-image.png`.
+- [x] JSON-LD `WebApplication` URLs → `https://text-to-morse-code.github.io/` and `https://text-to-morse-code.github.io/#audio`.
+- [x] `llms.txt` and `README.md` updated with the live URL.
+- [ ] Optional: add a `BreadcrumbList` schema (`Home` → `Text to Morse Code Translator`) if you want breadcrumb rich results.
+- [ ] Optional: connect a custom domain later (e.g. a `.com`) and update the same URLs.
 
 ## 3. Launch-day indexing steps
 
-1. Deploy `index.html`, `og-image.png`, `robots.txt`, `sitemap.xml`, and `llms.txt` at the domain root (HTTPS, gzip/Brotli enabled).
-2. Google Search Console → add Domain property → verify DNS → **Sitemaps** → submit `sitemap.xml` → **URL Inspection** → Request indexing for the homepage.
-3. Bing Webmaster Tools → import from Search Console (or verify) → submit sitemap. Optionally use IndexNow on updates.
-4. PageSpeed Insights → confirm field/lab scores; Search Console → check page is indexed (`site:YOUR-DOMAIN.com`).
-5. Validate rich results: Google Rich Results Test / Schema Markup Validator for `WebApplication`, `HowTo`, `FAQPage`.
+1. The site is already deployed at `https://text-to-morse-code.github.io/` (HTTPS via GitHub Pages).
+2. Google Search Console → add **URL-prefix** property `https://text-to-morse-code.github.io/` (or a Domain property if you add a custom domain) → verify → **Sitemaps** → submit `https://text-to-morse-code.github.io/sitemap.xml` → **URL Inspection** → Request indexing for the homepage.
+3. Bing Webmaster Tools → add the site (or import from Search Console) → submit the sitemap. Optionally use IndexNow on updates.
+4. PageSpeed Insights → confirm field/lab scores; Search Console → check the page is indexed (`site:text-to-morse-code.github.io`).
+5. Validate rich results: Google Rich Results Test / Schema Markup Validator for both `WebApplication` nodes, both `HowTo` nodes and `FAQPage`.
 6. Share the live URL with a debugger to refresh the OG card (Facebook Sharing Debugger, LinkedIn Post Inspector, X Card Validator).
 
 ## 4. 7-day launch plan (ranking support)
 
-- **Day 1:** Deploy on the domain, verify GSC + Bing, submit sitemap, request indexing, validate schema and OG image.
+- **Day 1:** Verify GSC + Bing for the live URL, submit sitemap, request indexing, validate schema and OG image.
 - **Day 2:** Create brand profiles and citations: GitHub repository/page link, X/Twitter, LinkedIn, Product Hunt "upcoming", 3–5 relevant free-tool directories.
 - **Day 3–4:** Earn genuine links: Product Hunt launch, Show HN post, helpful answers on relevant Reddit/Quora threads (follow each community's rules), a dev.to/Medium build write-up linking to the tool. **No bought links, PBNs, link exchanges or spam.**
 - **Day 5:** Pitch 3–5 relevant newsletters/site owners: "free text-to-Morse translator with audio, flash light and WAV export, no ads."
@@ -104,7 +103,7 @@ Replace `YOUR-DOMAIN.com` with your real HTTPS domain:
 ## 5. Realistic expectations
 
 - **No one can guarantee position #1 in one week** for a new domain on a competitive keyword like "text to morse code". The top 3 pages currently have established domain authority, backlinks and (in two cases) large tool ecosystems.
-- On-page SEO and content are now stronger than those three pages on the factors we control: keyword targeting, metadata length, single H1, FAQ depth (18 vs 8/0/0), topic coverage, schema, crawlable chart, page weight/requests, privacy and accessibility.
+- On-page SEO and content are now stronger than those three pages on the factors we control: keyword targeting, metadata length, single H1, FAQ depth (28 vs 8/0/0), topic coverage, schema, crawlable chart, audio converter, page weight/requests, privacy and accessibility.
 - Ranking also depends on domain age/authority, backlinks, crawl timing and user engagement. Realistic SEO movement is typically 4–12+ weeks; long-tail queries can start ranking earlier.
 - **Google Ads is the only way to guarantee a top paid position immediately**; it does not replace organic ranking.
 - Never use purchased links, doorway pages or auto-generated spam — they risk a manual action that can undo all of this work.
