@@ -3091,6 +3091,7 @@
     .ad-slot.is-live::before { content: "Advertisement"; display: block; margin-bottom: 6px; font-family: var(--mono); font-size: .58rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); opacity: .72; }
     .ad-slot .adsbygoogle { min-height: 90px; }
   </style>
+  <script>if (/^https?:$/.test(location.protocol) && /\/index\.html$/.test(location.pathname)) { history.replaceState(null, '', '/' + location.search + location.hash); }</script>
   <script src="site-config.js"></script>
   <script src="site-tracking.js" defer></script>
 </head>
@@ -3099,7 +3100,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Morse — home">
+      <a class="brand" href="./" aria-label="Morse — home">
         <span class="brand-mark" aria-hidden="true">
           <span class="bdot"></span><span class="bdash"></span><span class="bdot"></span>
         </span>
@@ -3107,7 +3108,7 @@
       </a>
       <nav class="site-nav" aria-label="Primary">
         <a href="#tool">Translator</a>
-        <a href="morse-code-audio-converter.html">Audio Converter</a>
+        <a href="morse-code-audio-converter/">Audio Converter</a>
         <a href="#reference">Codebook</a>
         <a href="#history">History</a>
         <a href="#guide">Guide</a>
@@ -3432,7 +3433,7 @@
             <span class="audio-cross-label">Have a Morse code audio recording?</span>
             <p>Upload a WAV, MP3 or OGG file and turn the beeps into plain text with the separate <strong>Morse Code Audio Converter</strong>.</p>
           </div>
-          <a class="audio-cross-link" href="morse-code-audio-converter.html">
+          <a class="audio-cross-link" href="morse-code-audio-converter/">
             Convert audio to text
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
@@ -3621,7 +3622,7 @@
           <div class="guide-copy">
             <aside class="quick-answer" aria-label="Quick summary">
               <span class="quick-answer-label">Quick summary</span>
-              <p><strong>Text to Morse code</strong> is the conversion of letters, numbers, and punctuation into International Morse Code — short dots and long dashes. For example, <code>SOS</code> becomes <code>... --- ...</code>. This free browser-based tool encodes text to Morse instantly, decodes Morse back to text, generates Morse audio or a flashing light, and exports WAV or TXT files. To turn an existing Morse code audio recording into plain text, use the <a class="inline-link" href="morse-code-audio-converter.html">Morse Code Audio Converter</a>.</p>
+              <p><strong>Text to Morse code</strong> is the conversion of letters, numbers, and punctuation into International Morse Code — short dots and long dashes. For example, <code>SOS</code> becomes <code>... --- ...</code>. This free browser-based tool encodes text to Morse instantly, decodes Morse back to text, generates Morse audio or a flashing light, and exports WAV or TXT files. To turn an existing Morse code audio recording into plain text, use the <a class="inline-link" href="morse-code-audio-converter/">Morse Code Audio Converter</a>.</p>
             </aside>
 
             <h3>What is a text to Morse code translator?</h3>
@@ -3734,14 +3735,14 @@
             <ul class="guide-tips">
               <li><strong><a class="inline-link" href="#tool">Text to Morse code translator and Morse code decoder</a></strong> — type text or Morse code, copy it, download TXT or WAV, or share a link.</li>
               <li><strong><a class="inline-link" href="#audio">Morse code audio generator</a></strong> — turn written dots and dashes, or plain text, into beeps, preview the waveform, and download a WAV file.</li>
-              <li><strong><a class="inline-link" href="morse-code-audio-converter.html">Morse code audio converter</a></strong> — upload a Morse code audio file (WAV, MP3, OGG, M4A) and turn the beeps into plain text.</li>
+              <li><strong><a class="inline-link" href="morse-code-audio-converter/">Morse code audio converter</a></strong> — upload a Morse code audio file (WAV, MP3, OGG, M4A) and turn the beeps into plain text.</li>
               <li><strong><a class="inline-link" href="#reference">Morse code chart</a></strong> — tap any of the 54 letters, numbers, and punctuation marks to add it to your message.</li>
               <li><strong><a class="inline-link" href="#history">Morse code history</a></strong> — when, how, and by whom Morse code was invented.</li>
             </ul>
 
             <h3>Privacy, accessibility, and offline use</h3>
             <p>The translator is a single self-contained HTML page with embedded fonts that runs entirely in your browser. Your message is never uploaded to a server, audio is generated with the Web Audio API, and WAV files are assembled on your device. Optional sharing works by placing your message and settings in the page URL — nothing is stored online.</p>
-            <p>Every control is reachable by keyboard, labels are provided for screen readers, and animations respect the reduced-motion setting. The Flash light mode uses an on-screen lamp rather than a full-screen strobe, and it is optional. Fonts are embedded and the translator runs locally, so a saved copy keeps working without an internet connection. If analytics or advertising are enabled on this site, they load as separate third-party scripts, as explained in our <a class="inline-link" href="privacy-policy.html">Privacy Policy</a>.</p>
+            <p>Every control is reachable by keyboard, labels are provided for screen readers, and animations respect the reduced-motion setting. The Flash light mode uses an on-screen lamp rather than a full-screen strobe, and it is optional. Fonts are embedded and the translator runs locally, so a saved copy keeps working without an internet connection. If analytics or advertising are enabled on this site, they load as separate third-party scripts, as explained in our <a class="inline-link" href="privacy-policy/">Privacy Policy</a>.</p>
             <p class="guide-updated">Last reviewed and updated: December 24, 2026.</p>
           </div>
 
@@ -3841,7 +3842,7 @@
             </details>
             <details class="faq-item">
               <summary>Is my text private, and can I use the tool offline?<span class="faq-icon" aria-hidden="true"></span></summary>
-              <div class="faq-answer"><p>Your message stays in your browser and is never sent to our servers. The translator is a single HTML page with embedded fonts that runs locally with no account or upload, so it even works offline from a saved copy. Optional analytics and advertising, if enabled, may load third-party scripts as described in our <a href="privacy-policy.html">Privacy Policy</a>.</p></div>
+              <div class="faq-answer"><p>Your message stays in your browser and is never sent to our servers. The translator is a single HTML page with embedded fonts that runs locally with no account or upload, so it even works offline from a saved copy. Optional analytics and advertising, if enabled, may load third-party scripts as described in our <a href="privacy-policy/">Privacy Policy</a>.</p></div>
             </details>
             <details class="faq-item">
               <summary>Who invented Morse code?<span class="faq-icon" aria-hidden="true"></span></summary>
@@ -3885,7 +3886,7 @@
             </details>
             <details class="faq-item">
               <summary>How do I convert Morse code audio to text?<span class="faq-icon" aria-hidden="true"></span></summary>
-              <div class="faq-answer"><p>Open the <a href="morse-code-audio-converter.html">Morse Code Audio Converter</a> page and upload your audio file (WAV, MP3, OGG, M4A, FLAC or WebM, up to 25 MB). The converter detects the beeps, dots, dashes and gaps, and shows the decoded plain text instantly; you can copy it or download it as a TXT file.</p></div>
+              <div class="faq-answer"><p>Open the <a href="morse-code-audio-converter/">Morse Code Audio Converter</a> page and upload your audio file (WAV, MP3, OGG, M4A, FLAC or WebM, up to 25 MB). The converter detects the beeps, dots, dashes and gaps, and shows the decoded plain text instantly; you can copy it or download it as a TXT file.</p></div>
             </details>
             <details class="faq-item">
               <summary>What is the difference between the Morse code audio converter and audio generator?<span class="faq-icon" aria-hidden="true"></span></summary>
@@ -3935,17 +3936,18 @@
 
       <footer class="site-footer">
         <div class="container footer-inner">
-          <a class="brand brand--footer" href="#top" aria-label="Morse — back to top">
+          <a class="brand brand--footer" href="./" aria-label="Morse — home">
             <span class="brand-mark" aria-hidden="true">
               <span class="bdot"></span><span class="bdash"></span><span class="bdot"></span>
             </span>
             <span class="brand-name">MORSE<span>.</span></span>
           </a>
-          <p class="footer-note">Dot, dash, done. Made for the love of simple tools. · <a href="morse-code-audio-converter.html">Morse Code Audio Converter</a></p>
+          <p class="footer-note">Dot, dash, done. Made for the love of simple tools. · <a href="morse-code-audio-converter/">Morse Code Audio Converter</a></p>
           <nav class="footer-legal" aria-label="Legal">
-            <a href="privacy-policy.html">Privacy Policy</a>
-            <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
-            <a href="disclaimer.html">Disclaimer</a>
+            <a href="about-us/">About Us</a>
+            <a href="privacy-policy/">Privacy Policy</a>
+            <a href="terms-and-conditions/">Terms &amp; Conditions</a>
+            <a href="disclaimer/">Disclaimer</a>
           </nav>
           <a class="back-top" href="#top">
             Back to top

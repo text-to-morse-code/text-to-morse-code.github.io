@@ -7,11 +7,27 @@
    - GA4: gtag.js page view + window.morseTrack(name, params) helper
    - AdSense: Auto ads script + optional manual <ins class="adsbygoogle">
      units mounted into .ad-slot[data-ad-slot] containers.
+
+   Tracking is skipped on localhost, 127.0.0.1 and file:// URLs so local
+   previews and automated tests do not send hits to your analytics property.
+   Set forceTracking: true in site-config.js only when you want to test
+   tags locally.
    ========================================================================== */
 (function () {
   'use strict';
 
   var cfg = window.MORSE_CONFIG || {};
+
+  /* Safe helper: does nothing when GA4 is not configured. */
+  window.morseTrack = function morseTrack(name, params) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', name, params || {});
+    }
+  };
+
+  /* Do not send analytics or ad requests from local previews / file://. */
+  var isLocalHost = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(window.location.hostname) || window.location.protocol === 'file:';
+  if (isLocalHost && cfg.forceTracking !== true) return;
 
   /* ---------------------------------------------------------------- GA4 */
   var gaId = String(cfg.ga4MeasurementId || '').trim();
@@ -27,13 +43,6 @@
     gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
     document.head.appendChild(gaScript);
   }
-
-  /* Safe helper: does nothing when GA4 is not configured. */
-  window.morseTrack = function morseTrack(name, params) {
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', name, params || {});
-    }
-  };
 
   /* ------------------------------------------------------------ AdSense */
   var pubId = String(cfg.adsensePublisherId || '').trim();

@@ -1,0 +1,11 @@
+﻿const fs = require('fs');
+const file = 'D:/Engr.usman.dev/text to morse code/morse-code-audio-converter/index.html';
+let h = fs.readFileSync(file, 'utf8');
+h = h.replaceAll('https://text-to-morse-code.github.io/morse-code-audio-converter.html', 'https://text-to-morse-code.github.io/morse-code-audio-converter/');
+h = h.replace(/src="site-config\.js"/g, 'src="../site-config.js"').replace(/src="site-tracking\.js"/g, 'src="../site-tracking.js"');
+h = h.replace(/href="index\.html(#[^"]*)?"/g, (_, hash) => `href="../${hash || ''}"`);
+h = h.replace(/href="morse-code-audio-converter\.html"/g, 'href="./"');
+h = h.replace(/href="(about-us|privacy-policy|terms-and-conditions|disclaimer)\.html"/g, (_, dir) => `href="../${dir}/"`);
+fs.writeFileSync(file, h);
+const checks = ['canonical', 'og:url', '"url":', 'ListItem', 'href="../', 'href="./"', 'site-config'];
+for (const c of checks) console.log(c, h.includes(c));

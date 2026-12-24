@@ -5,10 +5,11 @@ on:
     branches: [main]
     paths:
       - 'index.html'
-      - 'morse-code-audio-converter.html'
-      - 'privacy-policy.html'
-      - 'terms-and-conditions.html'
-      - 'disclaimer.html'
+      - 'morse-code-audio-converter/index.html'
+      - 'about-us/index.html'
+      - 'privacy-policy/index.html'
+      - 'terms-and-conditions/index.html'
+      - 'disclaimer/index.html'
       - 'sitemap.xml'
   workflow_dispatch:
 

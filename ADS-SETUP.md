@@ -2,18 +2,19 @@
 
 Everything is wired and waiting for your real IDs. **No third-party script loads while its ID is empty**, so the site stays fast and the automated tests keep passing until you add IDs.
 
-## 1. Google Analytics 4 (GA4)
+## 1. Google Analytics 4 (GA4) — configured
 
-1. Open [Google Analytics](https://analytics.google.com/) → **Admin → Data streams → Add stream → Web**.
-2. Enter your site URL (`https://text-to-morse-code.github.io/`) and copy the **Measurement ID** (looks like `G-ABC123DEF4`).
-3. Open `site-config.js` and set:
+GA4 is already live with measurement ID **`G-6T2DVHLLBP`** in `site-config.js`:
 
 ```js
-ga4MeasurementId: "G-ABC123DEF4",
+ga4MeasurementId: "G-6T2DVHLLBP",
+forceTracking: false,
 ```
 
-4. Commit and push. Every page (`index.html`, `morse-code-audio-converter.html`, the legal pages) loads `site-config.js` and `site-tracking.js`, so GA4 turns on everywhere at once.
-5. Verify in GA4 → **Reports → Realtime** or with the Google Tag Assistant extension.
+- Every page (home `/`, `/morse-code-audio-converter/`, `/about-us/`, `/privacy-policy/`, `/terms-and-conditions/`, `/disclaimer/`) loads `site-config.js` and `site-tracking.js`, so GA4 turns on everywhere at once on the production domain.
+- **Local previews are excluded:** `localhost`, `127.0.0.1` and `file://` never send hits unless you set `forceTracking: true` temporarily.
+- **Verify:** open https://text-to-morse-code.github.io/ in a normal browser, then check GA4 → **Reports → Realtime** (you should see one active user and page views for `/`, `/morse-code-audio-converter/`, `/about-us/` etc.). You can also use the Google Tag Assistant extension.
+- To change the property later, update `ga4MeasurementId` and redeploy.
 
 Optional event tracking is available through `window.morseTrack(name, params)` in `site-tracking.js` if you want to add custom conversion events later.
 
@@ -71,8 +72,8 @@ adsenseAutoAds: true, // Auto ads: AdSense places ads automatically
 IndexNow is already configured:
 
 - **Key file:** `3e28cd772b4dcbfd0620067dcab3b686.txt` (served at `https://text-to-morse-code.github.io/3e28cd772b4dcbfd0620067dcab3b686.txt`).
-- **Sender script:** `scripts/indexnow.mjs` reads every `<loc>` from `sitemap.xml` and POSTs it to `https://api.indexnow.org/indexnow` with the key and `keyLocation`.
-- **GitHub Action:** `.github/workflows/indexnow.yml` runs automatically after pushes to `main` that change HTML pages or `sitemap.xml`, waits 75 seconds for GitHub Pages to publish, then submits all sitemap URLs. You can also trigger it manually from the **Actions** tab (`IndexNow` → **Run workflow**).
+- **Sender script:** `scripts/indexnow.mjs` reads every `<loc>` from `sitemap.xml` (6 clean URLs) and POSTs them to `https://api.indexnow.org/indexnow` with the key and `keyLocation`.
+- **GitHub Action:** `.github/workflows/indexnow.yml` runs automatically after pushes to `main` that change `index.html`, any clean-URL page (`*/index.html`) or `sitemap.xml`, waits 75 seconds for GitHub Pages to publish, then submits all sitemap URLs. You can also trigger it manually from the **Actions** tab (`IndexNow` → **Run workflow**).
 
 Manual submission from your machine (after the site is live):
 
@@ -88,4 +89,4 @@ A successful request returns HTTP `200` or `202`. New or updated URLs from `site
 
 - Google Search Console: add `https://text-to-morse-code.github.io/` (domain or URL-prefix property) and submit `https://text-to-morse-code.github.io/sitemap.xml`.
 - Bing Webmaster Tools: add the site and submit the same sitemap (IndexNow also notifies Bing).
-- After the legal pages and new markup are live, request indexing for the home page, the audio converter page and the three legal pages.
+- After the clean-URL pages and new markup are live, request indexing for the home page, `/morse-code-audio-converter/`, `/about-us/`, `/privacy-policy/`, `/terms-and-conditions/` and `/disclaimer/`.

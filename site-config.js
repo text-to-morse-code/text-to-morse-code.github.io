@@ -10,7 +10,11 @@
 window.MORSE_CONFIG = {
   /* Google Analytics 4 measurement ID, e.g. "G-ABC123DEF4".
      Find it in GA4 → Admin → Data streams → your web stream. */
-  ga4MeasurementId: "",
+  ga4MeasurementId: "G-6T2DVHLLBP",
+
+  /* Local previews (localhost, 127.0.0.1, file://) never send analytics or
+     ad requests unless this is true. Leave false in production. */
+  forceTracking: false,
 
   /* Google AdSense publisher ID, e.g. "ca-pub-1234567890123456".
      Find it in AdSense → Account → Settings → Account information. */

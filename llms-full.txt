@@ -9,7 +9,7 @@ Companion file: https://text-to-morse-code.github.io/llms.txt
 
 Morse. is a free, browser-based text to Morse code translator, Morse code decoder, Morse code audio generator and Morse code audio converter. It converts text into International Morse Code (ITU) and decodes Morse back into text, plays or flashes the signal, generates beep audio and WAV files, and offers a separate page that uploads a Morse code audio recording and converts it into plain text.
 
-The core tools run locally in the browser: messages, Morse code and audio files are not uploaded to the site owner. Optional Google Analytics 4 and Google AdSense, when enabled in site-config.js, load third-party scripts and cookies as described in the Privacy Policy.
+The core tools run locally in the browser: messages, Morse code and audio files are not uploaded to the site owner. Google Analytics 4 (measurement ID G-6T2DVHLLBP) measures aggregate traffic; optional Google AdSense advertising, when enabled in site-config.js, loads third-party scripts and cookies as described in the Privacy Policy.
 
 ## Alternate names
 
@@ -24,10 +24,11 @@ Text to Morse Code, Text to Morse, Text Morse Code, Text Morse, Morse Code Trans
   - History of Morse code (8-step timeline, 1832–today): #history
   - Guide and 30-question FAQ: #guide
   - How it works: #how
-- Morse Code Audio Converter (upload audio → plain text): https://text-to-morse-code.github.io/morse-code-audio-converter.html
-- Privacy Policy: https://text-to-morse-code.github.io/privacy-policy.html
-- Terms & Conditions: https://text-to-morse-code.github.io/terms-and-conditions.html
-- Disclaimer: https://text-to-morse-code.github.io/disclaimer.html
+- Morse Code Audio Converter (upload audio → plain text): https://text-to-morse-code.github.io/morse-code-audio-converter/
+- About Us (story, tools, principles, editorial standards, contact): https://text-to-morse-code.github.io/about-us/
+- Privacy Policy: https://text-to-morse-code.github.io/privacy-policy/
+- Terms & Conditions: https://text-to-morse-code.github.io/terms-and-conditions/
+- Disclaimer: https://text-to-morse-code.github.io/disclaimer/
 
 ## Key facts
 
@@ -125,10 +126,14 @@ HAPPY BIRTHDAY  →  .... .- .--. .--. -.-- / -... .. .-. - .... -.. .- -.--
 
 ## How to convert Morse code audio to text
 
-1. Open https://text-to-morse-code.github.io/morse-code-audio-converter.html.
+1. Open https://text-to-morse-code.github.io/morse-code-audio-converter/.
 2. Upload or drag and drop a WAV, MP3, OGG, M4A, FLAC, AAC or WebM file (up to 25 MB / 5 minutes), or click "Try sample audio (SOS)".
 3. The audio plays automatically and the decoded plain text and Morse code are typed out in sync with each beep. The waveform shows detected tones in amber with a playback marker, alongside estimated WPM, dot length and duration.
 4. Pause, replay or seek with the audio player to reveal the text at any point. Copy the plain text or download it as a TXT file.
+
+## About Morse.
+
+Morse. is an independent project built and maintained by Engr. Usman. It started as a single clean text to Morse code translator and grew into a focused toolkit: translator, decoder, audio generator, audio converter, chart, history, guide and 30-question FAQ. The pages use plain HTML, CSS and JavaScript with embedded fonts, no account system and no framework dependencies. The tools run in the browser and are free to use. Google Analytics 4 measures aggregate traffic, and optional Google AdSense ads may be displayed when configured. Editorial standards follow International Morse Code (ITU) and the PARIS WPM standard; corrections are welcome by email. Read more at https://text-to-morse-code.github.io/about-us/.
 
 ## Frequently asked questions (30)
 
@@ -254,7 +259,7 @@ The Morse code audio converter turns an uploaded Morse code audio recording into
 
 ## Privacy, terms and disclaimer summary
 
-- Privacy: messages, Morse code and audio are processed locally in the browser and are not uploaded to the site owner. No account is required. Hosting is on GitHub Pages, which may keep standard server logs. If enabled, Google Analytics 4 and Google AdSense use cookies and third-party scripts; visitors can manage cookies in their browser and opt out of personalised ads via Google Ads Settings. See https://text-to-morse-code.github.io/privacy-policy.html.
-- Terms: free tools provided "as is"; acceptable use; no professional or emergency advice; intellectual property; third-party links; disclaimers and limitation of liability; governed by the laws of Pakistan. See https://text-to-morse-code.github.io/terms-and-conditions.html.
-- Disclaimer: Morse translations and decoded audio are automatic estimates and may contain errors; tools are for general information and education only and must not be used for emergency, maritime, aviation or safety-critical communication. External links (including Monkey Typing at https://monkeytyping.net, a free typing speed test) are resources, not endorsements. See https://text-to-morse-code.github.io/disclaimer.html.
+- Privacy: messages, Morse code and audio are processed locally in the browser and are not uploaded to the site owner. No account is required. Hosting is on GitHub Pages, which may keep standard server logs. Google Analytics 4 (G-6T2DVHLLBP) measures aggregate traffic; Google AdSense advertising may be enabled when configured, using cookies and third-party scripts. Visitors can manage cookies in their browser and opt out of personalised ads via Google Ads Settings. See https://text-to-morse-code.github.io/privacy-policy/.
+- Terms: free tools provided "as is"; acceptable use; no professional or emergency advice; intellectual property; third-party links; disclaimers and limitation of liability; governed by the laws of Pakistan. See https://text-to-morse-code.github.io/terms-and-conditions/.
+- Disclaimer: Morse translations and decoded audio are automatic estimates and may contain errors; tools are for general information and education only and must not be used for emergency, maritime, aviation or safety-critical communication. External links (including Monkey Typing at https://monkeytyping.net, a free typing speed test) are resources, not endorsements. See https://text-to-morse-code.github.io/disclaimer/.
 - Contact: usman030574@gmail.com

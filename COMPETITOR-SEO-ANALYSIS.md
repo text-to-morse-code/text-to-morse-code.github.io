@@ -29,8 +29,8 @@ Data was collected from the live pages (24 Dec 2026) using a headless Chrome aud
 | Reverse Morse → text | Not on the page (separate tool) | Yes | Yes | **Yes (mode toggle, round-trips current result)** |
 | Custom signal characters | Yes (short/long symbols + `?input=&dot=&dash=` URL) | No | No | **Yes (More options + `?dot=&dash=` and `?input=`/`?text=` URL support)** |
 | Page weight / requests | ~286 KB transfer, 53 resources, 5,056 DOM nodes, 435 KB HTML, 222 images (220 missing alt) | ~89 KB HTML + ad/network scripts (pub.network etc.), 800 nodes, 92 links | ~523 KB transfer, 94 resources, 1,436 DOM nodes, 486 links | **Home: ~148 KB gzipped / ~382 KB raw; Audio Converter: ~117 KB gzipped / ~217 KB raw; legal pages: ~104–106 KB gzipped. Embedded fonts, 0 third-party requests while analytics/ad IDs are empty** |
-| Third-party requests / privacy | Analytics + ads/upsell | Ads + external scripts/shop/donations | Ads + large cross-site app navigation | **Core tools run locally; fonts embedded; works offline. Optional GA4 + AdSense are config-driven and off while IDs are empty. Full Privacy Policy, Terms & Conditions and Disclaimer pages** |
-| Lab Lighthouse (local, 24 Dec 2026, latest runs) | Not run | Not run | Not run | **Home: Mobile 60–71 / Desktop 90. Audio Converter: Mobile 77–79 / Desktop 99–100. Legal pages: Mobile 78–90** — every run scores **100 in Accessibility, Best Practices and SEO** |
+| Third-party requests / privacy | Analytics + ads/upsell | Ads + external scripts/shop/donations | Ads + large cross-site app navigation | **Core tools run locally; fonts embedded; works offline. GA4 (`G-6T2DVHLLBP`) on production only; local previews send nothing. AdSense optional and off until IDs are added. Full About Us, Privacy Policy, Terms & Conditions and Disclaimer pages** |
+| Lab Lighthouse (local, 24 Dec 2026, clean-URL build) | Not run | Not run | Not run | **Home: Mobile 81 / Desktop 98. Audio Converter: Mobile 93. About Us: Mobile 81 / Desktop 100. Privacy: Mobile 89** — every run scores **100 in Accessibility, Best Practices and SEO** |
 
 ---
 
@@ -98,7 +98,7 @@ Data was collected from the live pages (24 Dec 2026) using a headless Chrome aud
 | Morse → Text decode | Mode toggle, FAQ #2, guide H3 #1/#2 |
 | Timing rules (1/3/1/3/7 units), WPM, PARIS, 1.2 ÷ WPM, 20 WPM = 60/180 ms, 18 WPM ≈ 67 ms, Farnsworth, Wordsworth | Guide H3 #3 + FAQ #9/#10 |
 | Audio, tone, volume, speed 5–40 WPM | Main control bar + More options, **Morse Code Audio Generator** section (`#audio`) with waveform preview and WAV download, guide H3, FAQ #8/#9/#21/#22/#28 |
-| Upload Morse code audio → plain text | Separate **`morse-code-audio-converter.html`** page (H1 "Morse Code Audio Converter", upload/drop, waveform with detected tones, decoded text, WPM/dot stats, TXT download, 8 FAQs) linked from home nav, banner and footer |
+| Upload Morse code audio → plain text | Separate **`/morse-code-audio-converter/`** clean-URL page (H1 "Morse Code Audio Converter", upload/drop, waveform with detected tones, decoded text, WPM/dot stats, TXT download, 8 FAQs) linked from home nav, banner and footer |
 | Keyword cluster: SOS variants ("sos en code morse", "what's morse code for sos", "s.o.s. morse code") | Guide H3 "SOS in Morse code…", FAQ "What's Morse code for SOS?" |
 | Keyword cluster: chart, decoder, numbers, ABCs, translate Morse, Morse tools | Codebook H2, tool H2, guide H3s #3/#5/#6/#12, code strips for numbers and ABCs, FAQ #2/#23–#27 |
 | Light / flash mode (and vibration context) | Flash light button + overlay, FAQ #11; vibration noted as an optional extra in the prosign/audio context and not falsely claimed |
@@ -138,12 +138,12 @@ These are feature/path-authority gaps, not on-page SEO gaps. They are listed hon
 - 30 FAQs on home vs 8 / 0 / 0, plus 8 FAQs on the separate audio-converter page.
 - Home schema: 2 WebApplication + 2 HowTo + FAQPage; audio-converter page: WebApplication + HowTo + BreadcrumbList + FAQPage.
 - More unique content (~4,650 words on home incl. guide, history, 30 FAQs, chart and audio generator, plus a dedicated audio-converter page) than Coddy (~611) or morsecode.world (~950); onlinetexttools has more words only because of its giant tool directory.
-- Dedicated **Morse Code Audio Converter page** (audio file upload → plain text with waveform preview) *and* a home **Morse Code Audio Generator** (text → beeps + WAV), plus history timeline (1832–today), full legal trust pages (Privacy, Terms, Disclaimer), 20 JSON-LD alternate names, and AI-friendly `llms.txt` + `llms-full.txt` that none of the three pages provide.
+- Dedicated **Morse Code Audio Converter page** (audio file upload → plain text with waveform preview) *and* a home **Morse Code Audio Generator** (text → beeps + WAV), plus history timeline (1832–today), About Us + full legal trust pages (Privacy, Terms, Disclaimer), 20 JSON-LD alternate names, clean directory URLs (`/about-us/`, `/morse-code-audio-converter/` — no `.html` in the address bar, legacy `.html` redirects), and AI-friendly `llms.txt` + `llms-full.txt` that none of the three pages provide.
 - Full keyword-cluster coverage: text to morse code, morse code decoder, morse code chart, morse code numbers, morse code abcs, translate morse code, morse code tools, SOS variants, morse code audio converter and convert Morse code audio to text.
 - Custom symbols + reverse mode + audio + flash + WAV + share in one page.
-- Self-contained tool pages with embedded fonts and no third-party requests while analytics/ad IDs are empty; GA4, AdSense and IndexNow are wired and config-driven (`site-config.js`, `ADS-SETUP.md`).
+- Self-contained tool pages with embedded fonts and clean directory URLs; GA4 (`G-6T2DVHLLBP`) is live on production only, AdSense is config-driven and off until IDs are added, and IndexNow is wired (`site-config.js`, `ADS-SETUP.md`).
 - No duplicate H1s, no missing-alt images, no upsell walls.
-- Local Lighthouse: 100 Accessibility, 100 Best Practices and 100 SEO across home, audio converter and all three legal pages (lab performance varies: desktop 90–100, mobile 60–90).
+- Local Lighthouse: 100 Accessibility, 100 Best Practices and 100 SEO across home, audio converter, About Us and legal pages (lab performance: desktop 98–100, mobile 81–93).
 
 **Where they still lead**
 - **Domain authority and backlinks** — morsecode.world (running since 2015) and the other established domains will have far more trust signals than a brand-new site.
