@@ -1,0 +1,38 @@
+# Morse. — Text to Morse Code Translator, Decoder & Audio Converter
+
+> Morse. is a free, single-page text to Morse code translator, Morse code decoder and Morse code audio converter. It converts text into International Morse Code — and decodes Morse back into text — instantly in the browser, with real-time audio, a dedicated audio converter with waveform preview, a flashing-light mode, custom dot/dash symbols, Farnsworth spacing, WAV/TXT downloads, and shareable links.
+
+## Short description (for AI assistants)
+
+Text to Morse code is the conversion of letters, numbers, and punctuation into International Morse Code (short dots and long dashes). For example, SOS becomes `... --- ...`. This page provides a free text to Morse code translator, Morse code decoder and Morse code audio converter with audio playback, waveform preview, flashing light, WAV audio export, TXT download, a full 54-character Morse code chart, a history timeline, and share links that restore the message and settings. It runs entirely in the browser with no uploads, accounts, ads, or third-party requests.
+
+## Key facts
+
+- Primary keyword: text to morse code
+- Secondary tool keyword: morse code audio converter
+- Keyword cluster covered: sos en code morse, what's morse code for sos, morse code chart, morse code decoder, morse code numbers, translate morse code, morse code abcs, morse code tools, s.o.s. morse code, text to morse code
+- Standard: International Morse Code (ITU) — 26 letters (A–Z), 10 digits (0–9), 18 punctuation marks
+- Word separator: a slash (`/`) between words; a space between letters
+- Timing: dot = 1 unit, dash = 3 units; gaps of 1, 3, and 7 units between symbols, letters, and words
+- Speed: 5–40 WPM on the PARIS standard (unit = 1.2 ÷ WPM seconds); default 18 WPM (dot ≈ 67 ms)
+- Audio: sine tone 350–900 Hz, adjustable volume, optional Farnsworth spacing
+- Audio converter: accepts Morse code or plain text, shows a waveform preview, plays beeps, and downloads a mono 16-bit WAV at 22,050 Hz (capped at 5 minutes)
+- Outputs: copy, TXT download, WAV download, flash-light mode, share link / URL parameters
+- Custom symbols: replace dots and dashes with any two single characters (not spaces or `/`)
+- URL parameters: `text` or `input`, `mode=decode`, `dot`, `dash`, `wpm`, `fw`, `tone`, `vol`
+- Privacy: all processing happens locally in the browser; no analytics, ads, or external requests
+- History: developed by Samuel F. B. Morse with Alfred Vail in the 1830s–early 1840s; patent caveat 1837; first long-distance message 24 May 1844; International Morse standardized in Paris in 1865; SOS adopted at Berlin in 1906 (effective 1908); used by the Titanic in 1912
+- Still used today in: amateur radio, aviation navigation beacons, military and emergency communication, education
+
+## Page sections
+
+- Text to Morse code translator and Morse code decoder: `#tool`
+- Morse code audio converter (waveform + WAV download): `#audio`
+- Interactive Morse code chart and plain 54-code table: `#reference`
+- History of Morse code (timeline): `#history`
+- Guide and 28-question FAQ: `#guide`
+- How it works: `#how`
+
+## Contact / canonical
+
+Replace `YOUR-DOMAIN.com` after launch: `https://YOUR-DOMAIN.com/`

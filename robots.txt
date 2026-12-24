@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# After connecting your live domain, replace YOUR-DOMAIN.com below and uncomment it:
+# Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
