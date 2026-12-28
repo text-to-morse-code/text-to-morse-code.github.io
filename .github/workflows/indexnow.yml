@@ -11,6 +11,7 @@ on:
       - 'terms-and-conditions/index.html'
       - 'disclaimer/index.html'
       - 'sitemap.xml'
+      - 'sitemap_index.xml'
   workflow_dispatch:
 
 permissions:

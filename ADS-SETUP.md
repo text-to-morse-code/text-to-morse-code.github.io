@@ -101,6 +101,6 @@ A successful request returns HTTP `200` or `202`. New or updated URLs from `site
 
 ## 4. Search Console reminders
 
-- Google Search Console: add `https://text-to-morse-code.github.io/` (domain or URL-prefix property) and submit `https://text-to-morse-code.github.io/sitemap.xml`.
+- Google Search Console: add `https://text-to-morse-code.github.io/` (URL-prefix property; HTML-tag verification is already live) and submit **`https://text-to-morse-code.github.io/sitemap.xml`** (or the index `https://text-to-morse-code.github.io/sitemap_index.xml` — both are valid and live).
 - Bing Webmaster Tools: add the site and submit the same sitemap (IndexNow also notifies Bing).
 - After the clean-URL pages and new markup are live, request indexing for the home page, `/morse-code-audio-converter/`, `/about-us/`, `/privacy-policy/`, `/terms-and-conditions/` and `/disclaimer/`.

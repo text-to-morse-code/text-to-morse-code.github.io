@@ -54,7 +54,8 @@ Companion document: `COMPETITOR-SEO-ANALYSIS.md` (audit of the current top 3 pag
 - [x] 5 embedded WOFF2 font files (Manrope variable, Instrument Serif regular + italic, DM Mono 400/500), total ~97 KB; works from `file://` too.
 - [x] Semantic landmarks (`header`, `nav`, `main`, `footer`), one H1, ordered H2/H3s, `<table>` with `caption`/`th scope`.
 - [x] Lazy/robust JS: no libraries, event delegation where helpful, no console errors across tested viewports.
-- [x] `robots.txt` (allows crawling).
+- [x] `robots.txt` (allows crawling; lists both `sitemap.xml` and `sitemap_index.xml`).
+- [x] `sitemap_index.xml` — standard sitemap index pointing to `sitemap.xml` (for tools/users who submit a sitemap index URL).
 - [x] `sitemap.xml` — six clean URLs (trailing slash, no `.html`): `/`, `/morse-code-audio-converter/`, `/about-us/`, `/privacy-policy/`, `/terms-and-conditions/`, `/disclaimer/`.
 - [x] Clean URL structure: every subpage is a directory `index.html` with a self-referencing trailing-slash canonical; internal links use relative clean URLs; header/footer logo always loads `/`; old root `.html` URLs are lightweight redirect stubs (`noindex`, canonical + meta refresh + JS preserving query/hash); `/index.html` is normalised to `/` client-side.
 - [x] `llms.txt` — rewritten AI reference with description, alternate names, key facts, all page URLs, how-to steps, limitations, contact and link to `llms-full.txt`.

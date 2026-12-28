@@ -65,6 +65,7 @@ Hosted on GitHub Pages (branch `main` / root).
 | `og-image.png` | 1200×630 social share image |
 | `robots.txt` | Crawler rules |
 | `sitemap.xml` | Sitemap with all six clean URLs |
+| `sitemap_index.xml` | Sitemap index pointing to `sitemap.xml` (for Search Console/Bing compatibility) |
 | `SEO-CHECKLIST.md` | On-page SEO checklist, keyword map and launch plan |
 | `COMPETITOR-SEO-ANALYSIS.md` | Audit of the top 3 ranking pages and their weak points |
 
